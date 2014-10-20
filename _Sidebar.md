@@ -1,5 +1,4 @@
 * [[Home]]
-* Usage
   * [[Quick Start|Quick-Start]]
   * [[Search Window|Search-Window]]
   * [[Search/Replace|Search-and-Replace]]
