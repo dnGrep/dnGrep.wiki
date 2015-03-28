@@ -10,8 +10,7 @@ Progress is slow right now for the project owners.
 Just load and build dnGREP.WPF.sln. Projects are currently written in Visual Studio 2013 (and future versions are supposedly backwards compatible). The Release-x86 and Release-x64 build configurations produce the installer files under the root-level Release directory.
 
 # The version number
-
-The version number is set in the AssemblyVersion and AssemblyFileVersion attributes in AssemblyVersionCommon.cs. The installer keys off from AssemblyVersion. The version number is officially set by the AppVeyor build (more below).
+[Edit: This isn't quite working yet:] The version number is set in the AssemblyVersion and AssemblyFileVersion attributes in AssemblyVersionCommon.cs. The installer keys off from AssemblyVersion. The version number is officially set by the AppVeyor build (more below).
 
 # Notes for project members
 A build is done continuously on AppVeyor for every push to Master on GitHub. See [our AppVeyor page](https://ci.appveyor.com/project/JVimes/dngrep) for the build status and history. Members with admin rights on GitHub can administer the build on AppVeyor. Right now it's configured through the UI, not using a .yml file. Just sign in using the GitHub OAuth option so you have access to the build. You can set it to [email you when you/others break the build](http://www.appveyor.com/docs/notifications#global-email-notifications).
