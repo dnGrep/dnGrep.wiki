@@ -29,4 +29,4 @@ To create a new release, do this:
 1. Go there and edit the draft to fill in the release notes, following the format of previous releases.
 1. Click "Publish release" to make the prerelease available to the public.
 1. Beta test, and hopefully some users will beta test.
-1. When it's ready for prime time, edit the release and un-tick the "This is a pre-release" check-box. It's now the latest official Release for users to download.
+1. When it's ready for prime time, edit the release and un-tick the "This is a pre-release" check-box and remove "(beta)" from the title. It's now the latest official Release for users to download.
