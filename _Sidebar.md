@@ -21,5 +21,4 @@
   * [[Archive Search|Archive-Search]]
   * [[Microsoft Word Search|Microsoft-Word-Search]]
   * [[PDF Search|PDF-Search]]
-* [[Standalone Build Error|Standalone-Build]]
 * [[Developer Documentation|Developer-Documentation]]
