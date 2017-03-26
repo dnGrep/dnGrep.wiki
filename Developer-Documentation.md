@@ -3,9 +3,7 @@ Right now, development is driven primarily by pull requests from the community. 
 
 # How to build dnGrep on your machine
 
-To load the `dnGREP.Setup` project and build installers, you'll need the [WiX Toolset](http://wixtoolset.org/).
-
-Then just load dnGREP.WPF.sln in Visual Studio and it should build and debug. Installer files are currently built to a "Release" folder directly under the solution folder (which is weird).
+You'll need the [WiX Toolset](http://wixtoolset.org/) if you want to build installers (and not get an error loading the `dnGREP.Setup` project). Other than that, dnGREP.WPF.sln should build and debug fine in Visual Studio. Installer files are currently built to a "Release" folder directly under the solution folder (which is weird).
 
 # The version number
 
