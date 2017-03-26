@@ -19,7 +19,7 @@ Members with admin rights on GitHub can administer the AppVeyor build. Right now
 
 ## Publishing new releases
 
-Every push to the `DraftPrereleaseToGitHub` kicks off a build (in AppVeyor) that shows up in the Releases section in GitHub. It's published "as draft" so that release notes can be added before it's public. And as "prerelease" so there's time to beta test before it's the official release.
+Every push to the `DraftPrereleaseToGitHub` branch kicks off a build (in AppVeyor) that shows up in the Releases section in GitHub. It's published "as draft" so that release notes can be added before it's public. And as "prerelease" so there's time to beta test before it's the official release. Generally, it's a merge from Master.
 
 To create a new release, do this:
 
