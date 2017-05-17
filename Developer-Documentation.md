@@ -17,6 +17,16 @@ A build is done in AppVeyor for every push to GitHub. See [our AppVeyor page](ht
 
 Members with admin rights on GitHub can administer the AppVeyor build. Right now the AppVeyor build is configured through the UI (not using a .yml file). Just sign into AppVeyor using the GitHub auth option. You can set it to [email you when you/others break the build](http://www.appveyor.com/docs/notifications#global-email-notifications). In the deployment configuration (where AppVeyor publishes installers back to GitHub's releases page), don't use your own personal access token, for security reasons. Right now, an artificial GitHub account (dnGrepBuild) is providing the token.
 
+If the build doesn't happen, try kicking it off manually in AppVeyor:
+
+![](http://i.imgur.com/LMT9X5b.png)
+
+If you see this error:
+
+![](http://i.imgur.com/gmLrJXA.png)
+
+... then revoke AppVeyor's access [here](https://github.com/settings/applications). Then add back again [here](https://ci.appveyor.com/account).
+
 ## Publishing new releases
 
 Every push to the `DraftPrereleaseToGitHub` branch kicks off a build (in AppVeyor) that shows up in the Releases section in GitHub. It's published "as draft" so that release notes can be added before it's public. And as "prerelease" so there's time to beta test before it's the official release. Generally, it's a merge from Master.
