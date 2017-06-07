@@ -16,5 +16,4 @@
   * Pattern test form
   * Search result highlighting
   * Search result preview
-  * Does not require installation (can be run from USB drive)
   * and more....
