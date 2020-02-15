@@ -62,7 +62,7 @@ Search panel contains options to modify the search:
   * Whole word option will limit matches to whole words.
   * Multiline option allows to match multiple lines in the search pattern. When enabled with regex mode, Multiline option will be used in [[regular expressions|Regular-Expressions]] engine.
   * Match dot as newline option is the same as "Singleline" option in regex. If set dot (.) will match any character including new line.
-  * Boolean operators option will combine multiple search patterns for Regex and Text searches. 
+  * [[Boolean operators|Boolean-operators]] option will combine multiple search patterns for Regex and Text searches. 
 
 ***Tip***:  if you leave the "Search for" field empty, dnGrep will find and list all the files that match the file filter criteria.  There is an [[option|Result-Panel-Customization]] to enable/disable this feature.
 
