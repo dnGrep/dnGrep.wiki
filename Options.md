@@ -14,4 +14,5 @@ The following options are available:
   * [[Result panel customization|Result-Panel-Customization]]
   * [[Custom editor integration|Custom-Editor-Integration]]
   * [[Search parameters|Search-Parameters]]
+  * [[Archive and Plugins|Archive-and-Plugin-Options]]
   
