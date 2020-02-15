@@ -19,6 +19,7 @@
   * [[Result Panel Customization|Result-Panel-Customization]]
   * [[Custom Editor Integration|Custom-Editor-Integration]]
   * [[Search Parameters|Search-Parameters]]
+  * [[Archive and Plugins|Archive-and-Plugin-Options]
 * [[Plugins]]
   * [[Archive Search|Archive-Search]]
   * [[Microsoft Word Search|Microsoft-Word-Search]]
