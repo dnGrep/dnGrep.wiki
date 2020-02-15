@@ -10,6 +10,7 @@ Click the "Save" button to save the options.
 The following options are available:
   * [[Shell integration|Shell-Integration]]
   * [[Automatic update notification|Automatic-Update-Notification]]
+  * [[Themes]]
   * [[Result panel customization|Result-Panel-Customization]]
   * [[Custom editor integration|Custom-Editor-Integration]]
   * [[Search parameters|Search-Parameters]]
