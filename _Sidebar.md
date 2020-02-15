@@ -22,6 +22,7 @@
   * [[Search Parameters|Search-Parameters]]
   * [[Archive and Plugins|Archive-and-Plugin-Options]]
 * [[Plugins]]
+  * [[Word and Excel Search|Open-XML-Search]]
   * [[Microsoft Word Search|Microsoft-Word-Search]]
   * [[PDF Search|PDF-Search]]
 * [[Developer Documentation|Developer-Documentation]]
