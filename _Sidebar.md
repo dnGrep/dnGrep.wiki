@@ -1,6 +1,7 @@
 * [[Home]]
   * [[Quick Start|Quick-Start]]
   * [[Search Window|Search-Window]]
+  * [[Preview Window|Preview-Window]]
   * [[Search/Replace|Search-and-Replace]]
   * [[Boolean operators|Boolean-operators]]
   * [[Custom Actions|Custom-Actions]]
