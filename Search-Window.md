@@ -75,7 +75,7 @@ Search panel contains options to modify the search:
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-results.png)
 
-The results are shown in a tree - expand the file node to see the results in context (context lines are grayed).  The line numbers are shown on the left, and breaks in the line numbering are separated with a horizontal line.
+The results are shown in a tree - expand the file node to see the results in context (context lines are grayed).  The line numbers are shown on the left, and breaks in the line numbering are separated with a horizontal line.  If the "Preview file" option is enabled, selecting a file or line from a file will open the file in the [[Preview Window|Preview-Window]].
 
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/other-actions.png)
