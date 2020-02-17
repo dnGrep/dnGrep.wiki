@@ -24,7 +24,16 @@ When search returns one or many Node Elements, the replace command will replace 
 
 *Example 1*
 
-Search: `/bookstore/book/title[1]`
+Search: `/bookstore/book[1]` 
+
+Replace: `dnGrep`
+
+Result: the first book will become `<book>dnGrep</book>`
+
+
+*Example 2*
+
+Search: `/bookstore/book[1]/title`
 
 Replace: `dnGrep` 
 
@@ -33,20 +42,11 @@ Result: the first book title will become
 <title lang="eng">dnGrep</title>
 ```
 
-
-*Example 2*
-
-Search: `/bookstore/book[1]` 
-
-Replace: `dnGrep`
-
-Result: the first book will become `<book>dnGrep</book>`
-
 When search returns one or many Attributes, the replace command will replace Attribute Value with the value in the replace field. 
 
 *Example 3*
 
-Search: `/bookstore/book/title[1]/@lang`
+Search: `/bookstore/book[1]/title/@lang`
 
 Replace: `dnGrep` 
 
