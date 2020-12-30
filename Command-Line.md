@@ -8,12 +8,13 @@ There are two formats: the older, simple format without flags, and the new forma
 
 The old format, which has one or two arguments without flags: the first argument is the folder to search, the second the regular expression to search for.  Example:
 
-`dnGrep [folderPath] [searchFor]`
+`dnGrep [folderPath] [searchFor]`  
+`dnGrep "C:\Program Files\dnGrep\" t\\w*t`
 
-The new format, with flags.  When using the flag options, you may use any combination of arguments from the list below. Examples:
+The new format, with flags.  When using the flag options, you may use any combination of arguments from the list below. Example:
 
 `dnGrep /f "C:\Program Files\dnGrep\" /pm *.txt;*.xml /s t\w*t /st Regex`  
-`dnGrep "C:\Program Files\dnGrep\" t\\w*t`
+
 
 Arguments:
 
