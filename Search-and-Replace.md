@@ -34,7 +34,7 @@ Once the file criteria are specified three search methods become available for f
   * [[Phonetic]]: phonetic search is an approximate search used when exact spelling of a search term is not know
 
 
-In additional to the four methods, three additional options are available for plain text, regex, and phonetic searches: case sensitive, multiline, and whole word. Multiline option allows to match multiple lines in the search pattern. When enabled with regex mode, Multiline option will be used in [[regular expressions|Regular-Expressions]] engine. Match dot as new line option is also available in regex mode.  [[Boolean operators|Boolean-operators]] allow searching for multiple patterns at the same time.
+In additional to the four methods, three additional options are available for plain text, regex, and phonetic searches: case sensitive, multiline, and whole word. Multiline option allows to match multiple lines in the search pattern. When enabled with regex mode, Multiline option will be used in [[regular expressions|Regular-Expressions]] engine. Match dot as new line option is also available in regex mode.  [[Boolean operators|Boolean-operators]] allow searching for multiple patterns at the same time. [[Capture group search|Capture-Group-Search]] allows using part of the file name in the search pattern.
 
 
 Next, enter search pattern in the "Search for" field. 
