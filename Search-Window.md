@@ -34,6 +34,7 @@ Filter panel contains file-based filters including:
   * Max Depth - the maximum depth of folders to search
   * Hidden folders - when selected files in hidden subfolders are included in search
   * Binary files - when selected binary files are included in the search
+  * Follow symbolic links - when selected, the file search will follow the links to additional directories
   * Date and time range - by file creation time or last modified time
   * Use .gitignore (shown if [[git|https://git-scm.com/]] is installed) - excludes files and folders as specified in .gitignore
   * Encoding - can be used to specify file encoding; default value is "Auto detection"
@@ -63,6 +64,7 @@ Search panel contains options to modify the search:
   * Multiline option allows to match multiple lines in the search pattern. When enabled with regex mode, Multiline option will be used in [[regular expressions|Regular-Expressions]] engine.
   * Match dot as newline option is the same as "Singleline" option in regex. If set dot (.) will match any character including new line.
   * [[Boolean operators|Boolean-operators]] option will combine multiple search patterns for Regex and Text searches. 
+  * [[Capture group search|Capture-Group-Search]] option allows using part of the file name in the search pattern.
 
 ***Tip***:  if you leave the "Search for" field empty, dnGrep will find and list all the files that match the file filter criteria.  There is an [[option|Result-Panel-Customization]] to enable/disable this feature.
 
@@ -70,19 +72,23 @@ Search panel contains options to modify the search:
 
 "Search" button starts search process. Search can be stopped at any time by clicking on "Cancel" button. Once a search has been run, a "Search in results" check box becomes available to limit the next search to just those result files.
 
-"Replace" button starts replace process (see [[Search/Replace|Search-and-Replace]] section for more details). "Undo" can be used once replace is complete to rollback any changes (see [[Undo]] section for more details).
+The results are shown in a tree - expand the file node to see the results in context (context lines are grayed).  The line numbers are shown on the left, and breaks in the line numbering are separated with a horizontal line.  
 
+The __F3__ and __F4__ keys will move to the next and previous matches in the results.
+
+If the "Preview file" option is enabled, selecting a file or line from a file will open the file in the [[Preview Window|Preview-Window]].
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-results.png)
 
-The results are shown in a tree - expand the file node to see the results in context (context lines are grayed).  The line numbers are shown on the left, and breaks in the line numbering are separated with a horizontal line.  If the "Preview file" option is enabled, selecting a file or line from a file will open the file in the [[Preview Window|Preview-Window]].
+
+"Replace" button starts replace process (see [[Search/Replace|Search-and-Replace]] section for more details). "Undo" can be used once replace is complete to rollback any changes (see [[Undo]] section for more details).
 
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/other-actions.png)
 
 Once a search is complete, sort the results using the "Sort" button.  The split "Sort" button provides several options for sorting the results.
 
-">>" (custom actions) button contains a number of advance actions including "Copy files", "Move files", "Delete files", "File names to clipboard", and "Save results"  (see Custom Actions section for more details).
+The "More" button contains a number of additional actions including "Copy files", "Move files", "Delete files", "File names to clipboard", and "Save results"  (see Custom Actions section for more details).
 
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/results-tree-options.png)
