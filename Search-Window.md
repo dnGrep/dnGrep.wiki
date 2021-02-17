@@ -84,11 +84,13 @@ If the "Preview file" option is enabled, selecting a file or line from a file wi
 "Replace" button starts replace process (see [[Search/Replace|Search-and-Replace]] section for more details). "Undo" can be used once replace is complete to rollback any changes (see [[Undo]] section for more details).
 
 
-![](https://github.com/dnGrep/dnGrep/wiki/Images/other-actions.png)
+<img src="https://github.com/dnGrep/dnGrep/wiki/Images/sort-results.png" width="380">
 
 Once a search is complete, sort the results using the "Sort" button.  The split "Sort" button provides several options for sorting the results.
 
-The "More" button contains a number of additional actions including "Copy files", "Move files", "Delete files", "File names to clipboard", and "Save results"  (see Custom Actions section for more details).
+![](https://github.com/dnGrep/dnGrep/wiki/Images/other-actions.png)
+
+The "More" button contains a number of additional actions including "Copy files", "Move files", "Delete files", "File names to clipboard", and "Save results"  (see [[Custom Actions section|Custom-Actions]] for more details).
 
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/results-tree-options.png)
