@@ -55,6 +55,8 @@ Once the initial search is complete, the "Search in results" check box appears a
 
 ### Working with Search Results
 
+The F3 and F4 keys move down and up through the results tree.
+
 Sort the results using the "Sort" button and choosing sort options in the drop down part of the split button.
 
 Search result tree will show all matched strings highlighted. Use "Show results in context" property below the results panel or in [[Options]] to show several lines above and below the matched line for context. 
