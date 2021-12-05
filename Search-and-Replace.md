@@ -1,5 +1,5 @@
 ﻿### Specifying file criteria
-First the directory needs to be selected in the "Search in" field (by clicking browse ["..."] button or utilizing [[shell integration|Shell-Integration]]). 
+First the directory needs to be selected in the "Search in" field (by clicking browse ["…"] button or utilizing [[shell integration|Shell-Integration]]). 
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-in-panel.png)
 
@@ -11,36 +11,39 @@ Then file filters need to be set.
 
 
 Filter panel is accessed by clicking on expander button below the "folder" path. It contains file-based filters including:
-  * File size - limits files including in search by file size
+  * Filesize - limits files including in search by file size
   * Subfolders - when selected files in subfolders are included in search
   * Max Depth - the maximum depth of folders to search
   * Hidden folders - when selected files in hidden subfolders are included in search
   * Binary files - when selected binary files are included in the search
   * Date and time range - by file creation time or last modified time
-  * Use .gitignore (shown if [[git|https://git-scm.com/]] is installed) - excludes files and folders as specified in .gitignore
+  * Use .gitignore (shown if [[Git|https://git-scm.com/]] is installed) - excludes files and folders as specified in .gitignore
   * Encoding - can be used to specify file encoding; default value is "Auto detection"
   * Patten type - Regex, Asterisk pattern, or Everything (shown if [[Everything|https://www.voidtools.com/]] is installed) applies to the "Paths to match" and "Paths to ignore" fields.
   * Search parallel - enables or disables multi-threaded searches.
 
 
-Note: If search pattern is not provided and "Allow searching for file name only" is enabled (see [[Options]]), application will search for file names only and will not search file body.
+Note: If search pattern is not provided and "Allow searching for file name only" is enabled (see [[Options]]), the application will search for filenames only and will not search the file body.
 
 
 ### Specifying search criteria
 Once the file criteria are specified three search methods become available for file search: plain text, regex (regular expressions), and XPath.  Each of these methods has its benefits and drawbacks:
   * Plain text: plain text search is the fastest option however it does not provide the flexibility that regular expressions offer.
-  * [[Regular Expressions|Regular-Expressions]]: regular expression search is not as fast as plain text search, however it allows for the use of patterns and wild-cards
-  * [[XPath]]: xpath is an XML query language; it will not work with regular non-XML files
+  * [[Regular Expressions|Regular-Expressions]]: regular-expression search is not as fast as plain-text search, however it allows for the use of patterns and wild-cards
+  * [[XPath]]: XPath is an XML query language; it will not work with regular non-XML files
   * [[Phonetic]]: phonetic search is an approximate search used when exact spelling of a search term is not know
 
 
-In additional to the four methods, three additional options are available for plain text, regex, and phonetic searches: case sensitive, multiline, and whole word. Multiline option allows to match multiple lines in the search pattern. When enabled with regex mode, Multiline option will be used in [[regular expressions|Regular-Expressions]] engine. Match dot as new line option is also available in regex mode.  [[Boolean operators|Boolean-operators]] allow searching for multiple patterns at the same time. [[Capture group search|Capture-Group-Search]] allows using part of the file name in the search pattern.
+In additional to the four methods, three additional options are available for plain text, regex, and phonetic searches: case sensitive, multiline, and whole word. Multiline option allows to match multiple lines in the search pattern. \
+When enabled with regex mode, Multiline option will be used in [[regular expressions|Regular-Expressions]] engine. \
+Match dot as new line option is also available in regex mode.  \
+[[Boolean operators|Boolean-operators]] allow searching for multiple patterns at the same time. [[Capture group search|Capture-Group-Search]] allows using part of the file name in the search pattern.
 
 
 Next, enter search pattern in the "Search for" field. 
 
 
-*Hint*: Use "Test" to test out regular expression patterns.
+*Hint*: Use "Test" to test out regular-expression patterns.
 
 
 ### Performing search
@@ -48,7 +51,8 @@ Initial search is performed by clicking "Search" button.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-button.png)
 
-Once the initial search is complete, the "Search in results" check box appears allowing to search within results. In this mode, only files returned in the previous search will be used for searching.
+Once the initial search is complete, the "Search in results" check box appears allowing to search within results. \
+In this mode, only files returned in the previous search will be used for searching.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-in-results.png)
 
@@ -59,26 +63,32 @@ The F3 and F4 keys move down and up through the results tree.
 
 Sort the results using the "Sort" button and choosing sort options in the drop down part of the split button.
 
-Search result tree will show all matched strings highlighted. Use "Show results in context" property below the results panel or in [[Options]] to show several lines above and below the matched line for context. 
+Search result tree will show all matched strings highlighted. \
+Use "Show results in context" property below the results panel or in [[Options]] to show several lines above and below the matched line for context. 
 
 
-*Hint*: Result tree supports dragging file name and matched line directly into a text editor. Dragging file name onto a text editor would open the file and dragging matched line would copy the line.
+*Hint*: Result tree supports dragging file name and matched line directly into a text editor. \
+Dragging a filename onto a text editor would open the file and dragging matched line would copy the line.
 
 ### Performing replace
-To perform replace a search has to be performed first. Once the search is complete and the new text is entered in the "Replace with" field, the "Replace" button will become enabled. For regular expression replacement refer to [[Regular Expressions|Regular-Expressions]] section. For XPath replacement refer to [[XPath]] section.
+To perform replace a search has to be performed first. \
+Once the search is complete and the new text is entered in the "Replace with" field, the "Replace" button will become enabled. \
+For regular expression replacement refer to [[Regular Expressions|Regular-Expressions]] section. \
+For XPath replacement refer to [[XPath]] section.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/replace-window.png)
 
-Clicking the "Replace" button will bring up the replace window.  In this window you will be able to chose which matches to replace, or replace all.
+Clicking the "Replace" button will bring up the replace window. \
+In this window you will be able to chose which matches to replace, or replace all.
   * Replace in files - to replace all matches in all files, and run the replace
   * Replace in file - to mark all matches in the current file for replacement
   * Replace - to mark the underlined match in the current file for replacement
 
-Use the Next/Previous buttons to move through matches in the current file, or move to another file.
+Use the "Next"/"Previous" buttons to move through matches in the current file, or move to another file.
 
-Use the Undo buttons to modify your selections before the replace starts.
+Use the "Undo" buttons to modify your selections before the replace starts.
 
-Click the OK button to close the window and begin replacing the marked matches.
+Click the "OK" button to close the window and begin replacing the marked matches.
 
 
 After the replace the results of the replace can be rolled back using "[[Undo]]" button.
