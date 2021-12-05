@@ -1,12 +1,13 @@
-dnGREP is a "[[grep|http://en.wikipedia.org/wiki/Grep]]" utility for Windows. dnGREP searches files for lines matching a given [[regular expression|Regular-Expressions]], text, or [[XPath]] pattern and returns the match in the results tree.
+dnGREP is a "[[grep|http://en.wikipedia.org/wiki/Grep]]" utility for Windows.
+dnGREP searches files for lines matching a given [[regular expression|Regular-Expressions]], text, or [[XPath]] pattern and returns the match in the results tree.
 
 ### Light Theme
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/grep-main.jpg)
 
 ## Features
-  * [[Shell integration|Shell-Integration]] (ability to search from explorer)
-  * Search for files in archives - zip, 7z, rar, jar, and many more
+  * [[Shell integration|Shell-Integration]] (ability to search from Explorer)
+  * Search for files in archives - ZIP, 7z, RAR, JAR, and many more
   * Plain text/[[regex|Regular-Expressions]]/[[XPath]] search (including case-insensitive search)
   * [[Phonetic]] search (using Bitap and Needleman-Wunch algorithms)
   * File move/copy/delete actions
@@ -17,12 +18,12 @@ dnGREP is a "[[grep|http://en.wikipedia.org/wiki/Grep]]" utility for Windows. dn
   * Optional integration with file diff tool (like WinMerge)
   * Optional integration with [[Everything|https://www.voidtools.com/]] search tool
   * [[Bookmarks]] (ability to save file filters and search options for the future)
-  * Regex pattern test form
-  * Search result highlighting
-  * Search result preview with syntax highlighting
+  * Test form for regular-expression pattern
+  * Search-result highlighting
+  * Search-result preview with syntax highlighting
   * Save search results
-  * Light and Dark themes
-  * and more....
+  * Light and dark themes
+  * and more…
 
 ### Dark Theme
 
