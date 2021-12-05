@@ -6,30 +6,35 @@ The menu at the top of the window includes "[[Undo]]" button (enabled after repl
 
 ## Where to search
 
-"Search in" section specifies the folder, file, or multiple folders/files that will be searched. Use browse ("...") button to select a folder or files, or type the path in the text field.  To search multiple folders or files, separate the paths with a comma or semi-colon. 
+"Search in" section specifies the folder, file, or multiple folders/files that will be searched. \
+Use browse ("…") button to select a folder or files, or type the path in the text field.  \
+To search multiple folders or files, separate the paths with a comma or semi-colon. 
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-in-panel.png)
 
-***Tip***:  When "search in" field is empty and directory path is in the clipboard, directory in the clipboard would be selected when browse ("...") button is clicked.
+***Tip***:  When "search in" field is empty and directory path is in the clipboard, directory in the clipboard would be selected when browse ("…") button is clicked.
 
 ***Tip***:  You can use Windows wildcards (* and ?) in the "Folder" field to filter sub-folders or files (in the last path segment only).  For example, c:\results\log* will search only sub-folders with a name starting with "log".
 
-File and folder name filters - when "Paths to match" pattern is empty all files are included in search. Use a filter pattern to select one or more file types to search.  When "Paths to ignore" is not empty files or folders matching the pattern are ignored. 
+File and folder name filters - when "Paths to match" pattern is empty all files are included in search. \
+Use a filter pattern to select one or more file types to search.  \
+When "Paths to ignore" is not empty files or folders matching the pattern are ignored. 
 
-The pattern can be provided as either a Windosw-style asterisk pattern or [[regular expression|Regular-Expressions]] (e.g. `te[a-z]t-fil?.*`). Switch between asterisk patterns or regex patter using the selector in the file filters panel.  Multiple patterns can be provided, separated by semi-colon or comma; [[shebang|http://en.wikipedia.org/wiki/Shebang_(Unix)]] style filter can be provided when search unix scripts (e.g. `#!python;#!sh`)
+The pattern can be provided as either a Windosw-style asterisk pattern or [[regular expression|Regular-Expressions]] (e.g. `te[a-z]t-fil?.*`). Switch between asterisk patterns or regex patter using the selector in the file filters panel. \
+ Multiple patterns can be provided, separated by semicolon or comma; [[shebang|http://en.wikipedia.org/wiki/Shebang_(Unix)]] style filter can be provided when search unix scripts (e.g. `#!python;#!sh`)
 
 *Note*: When one or multiple files are selected for search in the "Folder" field, the "Paths to match" field will be ignored.
 
-"Search in archives" - select to search inside archive files (zip, rar, 7z, and more).
+"Search in archives" - select to search inside archive files (ZIP, RAR, 7z, and more).
 
 ## Filter files
 
-Click the "More..." button to show more file filters, in addition to the path and file extension filters.
+Click the "More…" button to show more file filters, in addition to the path and file extension filters.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/file-filter.png)
 
 Filter panel contains file-based filters including:
-  * File size - limits files including in search by file size
+  * File size - limits files including in search by filesize
   * Subfolders - when selected files in subfolders are included in search
   * Max Depth - the maximum depth of folders to search
   * Hidden folders - when selected files in hidden subfolders are included in search
@@ -66,13 +71,16 @@ Search panel contains options to modify the search:
   * [[Boolean operators|Boolean-operators]] option will combine multiple search patterns for Regex and Text searches. 
   * [[Capture group search|Capture-Group-Search]] option allows using part of the file name in the search pattern.
 
-***Tip***:  if you leave the "Search for" field empty, dnGrep will find and list all the files that match the file filter criteria.  There is an [[option|Result-Panel-Customization]] to enable/disable this feature.
+***Tip***:  if you leave the "Search for" field empty, dnGrep will find and list all the files that match the file filter criteria. \
+There is an [[option|Result-Panel-Customization]] to enable/disable this feature.
 
 ## Search Results
 
-"Search" button starts search process. Search can be stopped at any time by clicking on "Cancel" button. Once a search has been run, a "Search in results" check box becomes available to limit the next search to just those result files.
+"Search" button starts search process. Search can be stopped at any time by clicking on "Cancel" button. \
+Once a search has been run, a "Search in results" check box becomes available to limit the next search to just those result files.
 
-The results are shown in a tree - expand the file node to see the results in context (context lines are grayed).  The line numbers are shown on the left, and breaks in the line numbering are separated with a horizontal line.  
+The results are shown in a tree - expand the file node to see the results in context (context lines are grayed). \
+The line numbers are shown on the left, and breaks in the line numbering are separated with a horizontal line.  
 
 The __F3__ and __F4__ keys will move to the next and previous matches in the results.
 
@@ -81,12 +89,14 @@ If the "Preview file" option is enabled, selecting a file or line from a file wi
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-results.png)
 
 
-"Replace" button starts replace process (see [[Search/Replace|Search-and-Replace]] section for more details). "Undo" can be used once replace is complete to rollback any changes (see [[Undo]] section for more details).
+"Replace" button starts replace process (see [[Search/Replace|Search-and-Replace]] section for more details). \
+"Undo" can be used once replace is complete to rollback any changes (see [[Undo]] section for more details).
 
 
 <img src="https://github.com/dnGrep/dnGrep/wiki/Images/sort-results.png" width="380">
 
-Once a search is complete, sort the results using the "Sort" button.  The split "Sort" button provides several options for sorting the results.
+Once a search is complete, sort the results using the "Sort" button. \
+The split "Sort" button provides several options for sorting the results.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/other-actions.png)
 
@@ -95,7 +105,8 @@ The "More" button contains a number of additional actions including "Copy files"
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/results-tree-options.png)
 
-Below the results panel is an expandable panel to customize the results. Click the expander button to hide or show the panel.  Options include:
+Below the results panel there is an expandable panel to customize the results. \
+Click the expander button to hide or show the panel.  Options include:
   * Highlight matches - enable or disable highlighting the match text background.
   * Show context lines - enable or disable showing extra lines before and after the matched line. Changes to this option will be applied in the next search.
   * Zoom - adjust the text size in the results panel.
