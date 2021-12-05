@@ -1,4 +1,4 @@
-dnGREP is a "[[grep|http://en.wikipedia.org/wiki/Grep]]" utility for Windows.
+dnGREP is a "[[grep|http://en.wikipedia.org/wiki/Grep]]" utility for Windows. \
 dnGREP searches files for lines matching a given [[regular expression|Regular-Expressions]], text, or [[XPath]] pattern and returns the match in the results tree.
 
 ### Light Theme
