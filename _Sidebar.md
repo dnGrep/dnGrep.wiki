@@ -27,3 +27,4 @@
   * [[Microsoft Word Search|Microsoft-Word-Search]]
   * [[PDF Search|PDF-Search]]
 * [[Developer Documentation|Developer-Documentation]]
+  * [[Translate dnGrep|Translate-dnGrep]]
