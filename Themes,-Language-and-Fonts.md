@@ -1,8 +1,7 @@
-﻿The color theme may be selected in the [[Options]] window.
+﻿The color theme, language and fonts may be selected in the [[Options]] window.
 
-If you are running on a version of Windows 10 that supports light and dark modes, dnGrep will switch modes based on that setting. On any version of Windows, you can choose a color theme from the Options dialog in dnGrep.
-
-![](https://github.com/dnGrep/dnGrep/wiki/Images/options-general.png)
+## Theme
+If you are running on a version of Windows 10 or 11 that supports light and dark modes, dnGrep will switch modes based on that setting. On any version of Windows, you can choose a color theme from the Options dialog in dnGrep.
 
 You can create your own theme, or modify one of the included themes.  New themes can be shared or included in future releases.
 
@@ -13,3 +12,17 @@ The themed controls used in dnGrep were extracted from the default WPF controls 
 For reference, you can find the source for the Light and Dark themes in github and start from one of the default [[theme files|https://github.com/dnGrep/dnGrep/tree/master/dnGREP.WPF/Themes]]. For details on how each named color is used, see the files in the dnGREP.WPF/ ThemedControls directory.
 
 The syntax highlighting colors in the preview and replace windows also change with the current theme, but these colors are not user customizable. There is one set of colors for each syntax, and those colors are modified in the code based on a flag in the theme file to work on either a white or black background.
+
+## Language
+dnGrep has been translated into several languages. Choose your preferred language from the drop down list.
+
+If you would like to help translate dnGrep into more languages, or improve the existing translations, see the [[translations|Translate-dnGrep]] page
+
+## Font
+You can adjust the font and font size used in dnGrep. There are two font families used: one for the display font used throughout the application, and a second for the search results for selected controls in the main window, test window, the preview window, and the replace window. 
+
+The display font is typically a variable width font such as Segoe UI. The size of the font may be adjusted independently for different windows. 
+
+The search results font is typically a fixed width font, but does not need to be. The fixed width fonts are shown in bold in the font selection list.
+
+![](https://github.com/dnGrep/dnGrep/wiki/Images/options-language.png)
