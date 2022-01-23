@@ -1,43 +1,48 @@
-﻿### Specifying file criteria
-First the directory needs to be selected in the "Search in" field (by clicking browse ["…"] button or utilizing [[shell integration|Shell-Integration]]). 
+﻿## Specifying file criteria
+First the directory needs to be selected in the "Search in" field by clicking browse `…` button, drag and drop a folder onto the dnGrep window, or [[start from Windows File Explorer|Start-from-Windows-File-Explorer]]. 
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-in-panel.png)
 
-
-Then file filters need to be set.
-
+<br/>
+Next file filters need to be set.
+<br/>
+<br/>
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/file-filter.png)
 
 
-Filter panel is accessed by clicking on expander button below the "folder" path. It contains file-based filters including:
+Filter panel is accessed by clicking on expander button below the "Folder" path. It contains file-based filters including:
   * Filesize - limits files including in search by file size
   * Subfolders - when selected files in subfolders are included in search
   * Max Depth - the maximum depth of folders to search
   * Hidden folders - when selected files in hidden subfolders are included in search
   * Binary files - when selected binary files are included in the search
+  * Symbolic links - if the file search should follow symbolic links
   * Date and time range - by file creation time or last modified time
   * Use .gitignore (shown if [[Git|https://git-scm.com/]] is installed) - excludes files and folders as specified in .gitignore
   * Encoding - can be used to specify file encoding; default value is "Auto detection"
-  * Patten type - Regex, Asterisk pattern, or Everything (shown if [[Everything|https://www.voidtools.com/]] is installed) applies to the "Paths to match" and "Paths to ignore" fields.
+  * Patten type - Regular expression, Wildcard pattern, or Everything (shown if [[Everything|https://www.voidtools.com/]] is installed) applies to the "Patterns to match" and "Patterns to exclude" fields.
   * Search parallel - enables or disables multi-threaded searches.
 
 
 Note: If search pattern is not provided and "Allow searching for file name only" is enabled (see [[Options]]), the application will search for filenames only and will not search the file body.
 
 
-### Specifying search criteria
-Once the file criteria are specified three search methods become available for file search: plain text, regex (regular expressions), and XPath.  Each of these methods has its benefits and drawbacks:
+## Specifying search criteria
+Once the file criteria are specified five search methods become available for file search: regular expression, XPath, plain text, phonetic and byte.  Each of these methods has its benefits and drawbacks:
   * Plain text: plain text search is the fastest option however it does not provide the flexibility that regular expressions offer.
   * [[Regular Expressions|Regular-Expressions]]: regular-expression search is not as fast as plain-text search, however it allows for the use of patterns and wild-cards
   * [[XPath]]: XPath is an XML query language; it will not work with regular non-XML files
-  * [[Phonetic]]: phonetic search is an approximate search used when exact spelling of a search term is not know
+  * [[Phonetic]]: phonetic search is an approximate search used when exact spelling of a search term is not known
+  * Byte: search for a sequence of bytes in binary or text files
 
 
-In additional to the four methods, three additional options are available for plain text, regex, and phonetic searches: case sensitive, multiline, and whole word. Multiline option allows to match multiple lines in the search pattern. \
-When enabled with regex mode, Multiline option will be used in [[regular expressions|Regular-Expressions]] engine. \
-Match dot as new line option is also available in regex mode.  \
-[[Boolean operators|Boolean-operators]] allow searching for multiple patterns at the same time. [[Capture group search|Capture-Group-Search]] allows using part of the file name in the search pattern.
+In additional to the five methods, three additional options are available for plain text, regular expression, and phonetic searches: case sensitive, multiline, and whole word. 
+  * Multiline option allows to match multiple lines in the search pattern. \
+When enabled with regular expression mode, Multiline option will be used in [[regular expressions|Regular-Expressions]] engine.
+  * Match dot as new line option is also available in regular expression mode. Also known as "Singleline", this option treats the whole file as a single string with no line breaks.
+  * [[Boolean operators|Boolean-operators]] allow searching for multiple patterns at the same time. 
+  * [[Capture group search|Capture-Group-Search]] allows using part of the file name in the search pattern.
 
 
 Next, enter search pattern in the "Search for" field. 
@@ -46,7 +51,7 @@ Next, enter search pattern in the "Search for" field.
 *Hint*: Use "Test" to test out regular-expression patterns.
 
 
-### Performing search
+## Performing search
 Initial search is performed by clicking "Search" button.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-button.png)
@@ -57,7 +62,7 @@ In this mode, only files returned in the previous search will be used for search
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-in-results.png)
 
 
-### Working with Search Results
+## Working with Search Results
 
 The F3 and F4 keys move down and up through the results tree.
 
