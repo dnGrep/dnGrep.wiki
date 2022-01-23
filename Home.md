@@ -3,7 +3,7 @@ dnGREP searches files for lines matching a given [[regular expression|Regular-Ex
 
 ### Light Theme
 
-![](https://github.com/dnGrep/dnGrep/wiki/Images/grep-main.jpg)
+![](https://github.com/dnGrep/dnGrep/wiki/Images/grep-main.png)
 
 ## Features
   * [[Shell integration|Shell-Integration]] (ability to search from Explorer)
