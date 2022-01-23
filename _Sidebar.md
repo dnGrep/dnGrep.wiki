@@ -15,7 +15,7 @@
   * [[XPath]]
   * [[Phonetic]]
 * [[Options]]
-  * [[Shell Integration|Shell-Integration]]
+  * [[Start from Windows File Explorer|Start-from-Windows-File-Explorer]]
   * [[Automatic Update Notification|Automatic-Update-Notification]]
   * [[Themes, Language and Fonts|Themes,-Language-and-Fonts]]
   * [[Result Panel Customization|Result-Panel-Customization]]
