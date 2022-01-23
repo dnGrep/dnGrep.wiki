@@ -17,7 +17,7 @@
 * [[Options]]
   * [[Shell Integration|Shell-Integration]]
   * [[Automatic Update Notification|Automatic-Update-Notification]]
-  * [[Themes]]
+  * [[Themes, Language and Fonts|Themes,-Language-and-Fonts]]
   * [[Result Panel Customization|Result-Panel-Customization]]
   * [[Custom Editor Integration|Custom-Editor-Integration]]
   * [[Search Parameters|Search-Parameters]]
