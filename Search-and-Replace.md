@@ -34,7 +34,7 @@ Once the file criteria are specified five search methods become available for fi
   * [[Regular Expressions|Regular-Expressions]]: regular-expression search is not as fast as plain-text search, however it allows for the use of patterns and wild-cards
   * [[XPath]]: XPath is an XML query language; it will not work with regular non-XML files
   * [[Phonetic]]: phonetic search is an approximate search used when exact spelling of a search term is not known
-  * Byte: search for a sequence of bytes in binary or text files
+  * [[Byte|Byte-Search-and-Binary-Files]]: search for a sequence of bytes in binary or text files
 
 
 In additional to the five methods, three additional options are available for plain text, regular expression, and phonetic searches: case sensitive, multiline, and whole word. 
