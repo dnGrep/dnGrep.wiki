@@ -14,6 +14,7 @@
   * [[Regular Expressions|Regular-Expressions]]
   * [[XPath]]
   * [[Phonetic]]
+  * [[Byte|Byte-Search-and-Binary-Files]]
 * [[Options]]
   * [[Start from Windows File Explorer|Start-from-Windows-File-Explorer]]
   * [[Automatic Update Notification|Automatic-Update-Notification]]
