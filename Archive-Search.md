@@ -6,6 +6,8 @@ When searching and showing files in search results panel, dnGrep extracts files 
 
 Generally, it is better to use a file type filter and keep the `Include binary files` option <u>enabled</u> in large or solid archives.  To excludie binary files, dnGrep must extract every file in the archive to memory to check if it is binary or not. Using a file filter limits the number of files extracted, skipping binary file types.
 
+Note: the `Include subfolders` and `Max depth` filters are not used in archives, the whole archive is serached.
+
 dnGrep treats archives are read-only and does not allow doing updates to files in archives.
 
 
