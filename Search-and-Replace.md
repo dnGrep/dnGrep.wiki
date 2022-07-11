@@ -81,10 +81,21 @@ Once the search is complete and the new text is entered in the "Replace with" fi
 For regular expression replacement refer to [[Regular Expressions|Regular-Expressions]] section. \
 For XPath replacement refer to [[XPath]] section.
 
+#### Special characters
+Special characters may be inserted while doing the replace: \
+  `\\t` - tab \
+  `\\r` - return \
+  `\\n` - newline \
+  `\\0` - null \
+  `\\a` - bell \
+  `\\b` - backspace \
+  `\\f` - form feed \
+  `\\v` - vertical tab
+
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/replace-window.png)
 
 Clicking the "Replace" button will bring up the replace window. \
-In this window you will be able to chose which matches to replace, or replace all.
+In this window you will be able to choose which matches to replace, or replace all.
   * Replace in files - to replace all matches in all files, and run the replace
   * Replace in file - to mark all matches in the current file for replacement
   * Replace - to mark the underlined match in the current file for replacement
