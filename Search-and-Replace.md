@@ -82,7 +82,7 @@ For regular expression replacement refer to [[Regular Expressions|Regular-Expres
 For XPath replacement refer to [[XPath]] section.
 
 #### Special characters
-Special characters may be inserted while doing the replace: \
+Special characters can be inserted while doing the replace: \
   `\\t` - tab \
   `\\r` - return \
   `\\n` - newline \
@@ -91,6 +91,20 @@ Special characters may be inserted while doing the replace: \
   `\\b` - backspace \
   `\\f` - form feed \
   `\\v` - vertical tab
+
+
+#### GUIDs
+dnGrep can insert GUIDs while doing the replace: \
+`$(guid)` - inserts a different lowercase GUID in the place of each match \
+`$(GUID)` - inserts a different uppercase GUID in the place of each match \
+`$(guidx)` - uses the match string value as a key to insert a unique GUID for each different original value, or the same new GUID where the original was repeated
+
+For example, if you need to change the GUIDs in a file with several GUIDs, some repeated and some unique, use a regular expression like \
+`[a-fA-F0-9]{8}[-]?([a-fA-F0-9]{4}[-]?){3}[a-fA-F0-9]{12}` \
+and use `$(guidx)` as the replacement pattern. All the GUIDs will be replaced, and each repeated original GUID will get the same new value.
+&nbsp;
+
+&nbsp;
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/replace-window.png)
 
