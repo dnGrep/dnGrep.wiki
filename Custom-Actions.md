@@ -11,6 +11,7 @@ In addition to file actions:
   * "File names to clipboard" command will copy file names returned by the search to clipboard. 
   * "Copy results" will copy the matched lines to the clipboard.
   * "Save results..." command will save the search results in three different formats - CSV (Excel) and two text report formats.
+  * "Report options..." will open a dialog set the format of the Text and CSV reports.  See [[Report options|Report-options]]
 
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/other-actions.png)
