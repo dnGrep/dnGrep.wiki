@@ -30,4 +30,6 @@ The **Trim whitespace** option will remove leading whitespace from the result te
 
 The **Separator for multiple matches or groups on a line** applies when **Matches only** or **Capture groups only** is selected and they are shown on the same output line. The separator may be nothing, a single character such as space, comma or semi-colon, or multiple characters.
 
+All of these options may also be set from command line arguments.
+
 The **Text** or **CSV** selection changes the preview but is not saved and does not affect the report output.
