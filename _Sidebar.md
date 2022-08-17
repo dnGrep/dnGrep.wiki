@@ -23,6 +23,7 @@
   * [[Custom Editor Integration|Custom-Editor-Integration]]
   * [[Search Parameters|Search-Parameters]]
   * [[Archive and Plugins|Archive-and-Plugin-Options]]
+  * [[Report options|Report-Options]]
 * [[Plugins]]
   * [[Word and Excel Search|Open-XML-Search]]
   * [[Microsoft Word Search|Microsoft-Word-Search]]
