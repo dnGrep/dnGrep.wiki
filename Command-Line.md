@@ -71,7 +71,42 @@ Arguments:
 /bo [True/False]  
 -bo [True/False]  
 -booleanOperators [True/False]  
-    Sets the Boolean operators search flag - True or False.  
+    Sets the Boolean operators search flag - True or False.
+
+/rm [mode]
+-rm [mode]
+-reportMode [mode]
+    Sets the report output mode for regular expression reports - must be one of: "FullLine", "Matches", or "Groups".
+
+/fi [True/False]
+-fi [True/False]
+-fileInformation [True/False]
+    Sets flag to include file and line information in the report output – True or False.
+
+/trim [True/False]
+-trim [True/False]
+-trimWhitespace [True/False]
+    Sets flag to trim whitespace in the report output – True or False.
+
+/unique [True/False]
+-unique [True/False]
+-uniqueValues [True/False]
+    Sets flag to output unique match or group values in the regular expression report output – True or False.
+
+/scope [scope]
+-scope [scope]
+-uniqueScope [scope]
+    Sets flag to set the scope of unique values in the regular expression report output – must be one of: "Global" or "PerFile".
+
+/sl [True/False]
+-sl [True/False]
+-separatelines [True/False]
+    Sets flag to output unique match or group values on separate line in the report output – True or False.
+
+/sep [separator character or text]
+-sep [separator character or text]
+-listItemSeparator [separator character or text]
+    Sets the character or string to separate list items on a line in the report output.
 
 /rpt [filePath]  
 -rpt [filePath]  
