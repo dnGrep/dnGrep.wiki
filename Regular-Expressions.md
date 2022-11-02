@@ -1,10 +1,10 @@
 ﻿Regular expressions, also referred to as regex or regexp, provide a concise and flexible means for identifying strings of text, such as particular characters, words, or patterns of characters. [source:Wikipedia].
 
 
-dnGREP utilized Microsoft implementation of Regular Expressions (see on [[MSDN|http://msdn.microsoft.com/en-us/library/2k3te2cs%28VS.80%29.aspx]], or the more [[up-to-date|https://msdn.microsoft.com/en-us/library/2k3te2cs(v=vs.140).aspx]] version).
+dnGREP uses the Microsoft implementation of Regular Expressions - see complete documentation on [[Microsoft Learn|https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expressions]].
 
 
-**Please note** that as opposed to Perl implementation, Microsoft has used **`$` sign for replacement matches**. Use `$&` to insert the entire regex match into the replacement text. Use `$1`, `$2`, `$3`, etc. to insert the text matched between capturing parentheses into the replacement text (or `${1}` etc. if you need to put a literal digit after it). Use `$$` to insert a single dollar sign into the replacement text. More information at [[Substitutions in Regular Expressions|https://msdn.microsoft.com/en-us/library/ewy2t5e0.aspx]].
+**Please note** that as opposed to Perl implementation, Microsoft has used **`$` sign for replacement matches**. Use `$&` to insert the entire regex match into the replacement text. Use `$1`, `$2`, `$3`, etc. to insert the text matched between capturing parentheses into the replacement text (or `${1}` etc. if you need to put a literal digit after it). Use `$$` to insert a single dollar sign into the replacement text. More information at [[Substitutions in Regular Expressions|https://learn.microsoft.com/en-us/dotnet/standard/base-types/substitutions-in-regular-expressions]].
 
 
   
