@@ -36,6 +36,8 @@ If the script has errors, the script messages window will pop up.
 
 If you want confirmation that the script run has finished, include the `messages` command in the script.
 
+**Run options:**
+
 1. Run scripts from the dnGrep main window 'Scripts' menu.  Click a script name below the separator or in sub-menus to run it. 
 
 1. You can also create and run a script without saving it: create a new script, enter the commands, and use the Tools - Run menu in the Script Editor to run the script. Close the editor without saving.
@@ -65,7 +67,7 @@ Script commands take one of three forms:
 | sort | | | sort the results with the current sort options |
 | report | X | X | write a report |
 | run | X | X | run an external command |
-| include | | X | include another script file in this script |
+| include | X | X | include another script file in this script |
 | bookmark | X | X | use, add, or remove bookmarks |
 | resetfilters | | | change file filters to back to their default values |
 | undo | | | undo the last replace operation |
@@ -80,6 +82,15 @@ Script commands take one of three forms:
 | messages | | | show the script messages window at the conclusion of the script run |
 | exit | | | close all windows and exit dnGrep |
 
+**Notes**
+
+At the start of the script run, the current settings in the main window are the initial conditions for the run. So, the script must set properties as required for the script run.  A named bookmark may be used to initialize the properties. Or an initialization script can be created to just set the initial properties, and then that script can be included in multiple script files.
+
+The `replace` command will replace all matches in all writable files. There is no option for selecting matches for replacement. In script mode, it is assumed you accept all the message boxes that would appear when running normally.  
+
+The `movefiles` and `copyfiles` commands will stop if they encounter an existing file in the destination directory.
+
+The `deletefiles` command can either move files to the Recycle Bin, or delete them permanently depending on the user option setting in the Options dialog.
 
 ***
 **Set command targets and values:**
@@ -144,7 +155,7 @@ Script commands take one of three forms:
 | set | separatelines | True / False | Show each match or group on a separate line |
 | set | listitemseparator | *text* | Separator for multiple matches or groups on a line |
 
-**Notes:**
+**Notes**
 
 Encoding is set using the [Code Page](https://en.wikipedia.org/wiki/Code_page). Set the Encoding value to `65001` for UTF-8, or `-1` for Auto detection. In dnGrep, the code page is shown in the file information tooltip on the results tree: `Encoding: Unicode (UTF-8) cp65001`. 
 
@@ -180,7 +191,7 @@ where:
 | --- | --- | --- | --- |
 | include | script | *script key* | Include another script in this script |
 
-**Note:**
+**Note**
 
 The script key is the file name of the script file, without extension.  If the script file is in a subdirectory of the "Scripts" folder, include the folder paths below the Scripts folder in key. For example, if the file 'testscript.gsc' is in the 'Scripts\cpp' folder, the key is: `cpp\testscript`
 
