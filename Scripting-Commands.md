@@ -1,19 +1,61 @@
-Scripting is a way to automate most of the actions on the dnGrep main window.
+Scripting is a way to automate most of the actions on the dnGrep main window. Scripts may be run from the "Scripts" menu, from the Script Editor, or from a command line argument.
 
-Scripts may be run from the "Script" menu or from a command line argument.
+**About Scipts**
 
-Scripts are simple text files with a .gsc file extension using a set of keywords.  Script files are stored in the "Scripts" subdirectory of the application data folder.  If dnGrep is installed in the Program Files folder, then the application data folder is C:\Users\_username_\AppData\Roaming\dnGREP.  If dnGrep is installed in another location or run as a portable application, the application data folder is the same directory where dnGREP.exe is located.  When running dnGrep, open the application data folder from the About - Application data and logs menu.
+Scripts are simple text files with a .gsc file extension using a set of keywords.  
 
-Create a new script using the Scripts - New Script menu item and the Script Editor window will open. Enter commands in the script. The editor will suggest keywords based on the current context.  Comment lines begin with `//` and blank lines are allowed.
+Script files are stored in the "Scripts" subdirectory of the application data folder.  If dnGrep is installed in the Program Files folder, then the application data folder is C:\Users\\_username_\\AppData\Roaming\dnGREP.  If dnGrep is installed in another location or run as a portable application, the application data folder is the same directory where dnGREP.exe is located.  
+
+When running dnGrep, open the application data folder from the About - Application data and logs menu.
+
+Save your scripts using the *.gsc file extension in the "Scripts" folder, or another subdirectory under the Scripts folder.  The Scripts menu on the dnGrep main window will follow the subdirectory structure you create when saving your scripts.  The subdirectories are included in the script file key, so the same named script can be found in different subfolders.  For example, if the file 'testscript.gsc' is in the 'Scripts\cpp' folder, the script file key is: `cpp\testscript`
+
+***
+**Creating Scripts**
 
 <img src="https://user-images.githubusercontent.com/17227248/204102232-a2025011-1431-4e2b-b911-6052e693a032.png" width="400"/>
 
+Create a new script using the Scripts - New Script menu item and the Script Editor window will open. 
+
+Enter commands in the script and as you enter command, the editor will suggest keywords based on the current context. The keywords must be entered exactly as suggested in the editor and shown in the tables below.  The tooltips shown in the editor are hints for how the command or property is used in the application. 
+
+- Ctrl+Space will open the command suggestions.  
+- Space, Enter or Tab will accept the suggestion.  
+- Esc will clear the tooltips.
+
+You may include comments and blank lines in the script - comment lines begin with `//`. 
+
+To include spaces a command value, enclose the value in double quotes:  `set serachfor "apples "`
+
+***
+**Runing Scripts**
+
+While scripts are running, the dnGrep main window is still active.  The Cancel button or Cancel script menu item will cancel the script.  
+
+If the script has errors, the script messages window will pop up.  
+
+If you want confirmation that the script run has finished, include the `messages` command in the script.
+
+1. Run scripts from the dnGrep main window 'Scripts' menu.  Click a script name below the separator or in sub-menus to run it. 
+
+1. You can also create and run a script without saving it: create a new script, enter the commands, and use the Tools - Run menu in the Script Editor to run the script. Close the editor without saving.
+
+1. To run a script from the command line, use the `/sc`, `-sc`, or `-script` flag followed by the script file key. 
+
+`dnGrep.exe -sc testscript`
+
+Will run the C:\Users\\_username_\\AppData\Roaming\dnGREP\Scripts\testscript.gsc file.
+
+If other command line arguments are also included, they will be applied before the script is run.
+
+***
 Script commands take one of three forms:
 - **command target value**, for example, `set folder c:\testfiles`
 - **command value**, for example, `copyfiles c:\newfolder`
 - **command**, for example, `search`
 
-The complete list of dnGrep script commands:
+***
+**dnGrep Script Commands**
 
 | Command | Target | Value | Description |
 | --- | :---: | :---: | --- |
@@ -38,7 +80,9 @@ The complete list of dnGrep script commands:
 | messages | | | show the script messages window at the conclusion of the script run |
 | exit | | | close all windows and exit dnGrep |
 
-Set command targets and values:
+
+***
+**Set command targets and values:**
 
 | Command | Target | Value | Field Name |
 | --- | --- | --- | --- |
@@ -107,7 +151,6 @@ Encoding is set using the [Code Page](https://en.wikipedia.org/wiki/Code_page). 
 Date time values should use [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) formatting, but some date time formats for your locale may also work.  
 ~~~text
   YYYY-MM-DD
-  YYYY-MM-DDThh:mm:ss
   YYYY-MM-DDThh:mm:ssZ
   YYYY-MM-DDThh:mm:ss±hh:mm
 
@@ -121,6 +164,49 @@ where:
      ss   = two digits of second (00 through 59)
      TZD  = time zone designator (Z or +hh:mm or -hh:mm)
 ~~~
+
+***
+**Run command targets and values:**
+
+| Command | Target | Value | Description |
+| --- | --- | --- | --- |
+| run | powershell | *path and file name* | Run a PowerShell script (*.ps1) |
+| run | cmd | *path and file name* | Run a batch file (*.bat or *.cmd) |
+
+***
+**Include command targets and values:**
+
+| Command | Target | Value | Description |
+| --- | --- | --- | --- |
+| include | script | *script key* | Include another script in this script |
+
+**Note:**
+
+The script key is the file name of the script file, without extension.  If the script file is in a subdirectory of the "Scripts" folder, include the folder paths below the Scripts folder in key. For example, if the file 'testscript.gsc' is in the 'Scripts\cpp' folder, the key is: `cpp\testscript`
+
+***
+**Report command targets and values:**
+
+| Command | Target | Value | Description |
+| --- | --- | --- | --- |
+| report | full | *path and file name* | The full report including the search parameters |
+| report | text | *path and file name* | The customizable text-only report |
+| report | csv | *path and file name* | The customizable csv report |
+
+***
+**Bookmark command targets and values:**
+
+| Command | Target | Value | Description |
+| --- | --- | --- | --- |
+| bookmark | use | *bookmark name* | Apply the named bookmark settings |
+| bookmark | add | *bookmark name or empty* | Create a new bookmark with optional name |
+| bookmark | addfolder | *bookmark name or empty* | Create a new folder linked bookmark with optional name |
+| bookmark | remove | *bookmark name or empty* | Remove the named bookmark, or current bookmark if empty |
+| bookmark | removefolder | *bookmark name or empty* | Remove the named folder linked bookmark, or disassociate the folder if empty |
+
+***
+**Validation**
+In the Script Editor, use Tools - Validate to check the script.  The validator is also run when saving the script.
 
 <img src="https://user-images.githubusercontent.com/17227248/204103377-fcb65680-fea4-459a-a63f-b607897ef589.png" width="400"/>
 
