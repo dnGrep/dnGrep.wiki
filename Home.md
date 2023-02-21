@@ -14,6 +14,7 @@ dnGREP searches files for lines matching a given [[regular expression|Regular-Ex
   * File move/copy/delete actions
   * Search MS Word, Excel and PowerPoint documents
   * Search PDF documents
+  * Replace in plain text files - does not replace in binary file formats such as Word, Excel, PowerPoint, PDF, ebooks, files in archives, images, audio files, or executable files
   * [[Undo]] functionality
   * Optional integration with text editor (like Notepad++, GVim or VS Code)
   * Optional integration with file diff tool (like WinMerge or Beyond Compare)
