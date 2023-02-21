@@ -79,7 +79,8 @@ Dragging a filename onto a text editor would open the file and dragging matched 
 To perform replace a search has to be performed first. \
 Once the search is complete and the new text is entered in the "Replace with" field, the "Replace" button will become enabled. \
 For regular expression replacement refer to [[Regular Expressions|Regular-Expressions]] section. \
-For XPath replacement refer to [[XPath]] section.
+For XPath replacement refer to [[XPath]] section. \
+dnGrep does not replace in binary file formats such as Word, Excel, PowerPoint, PDF, ebooks, files in archives, images, audio files, or executable files.
 
 #### Special characters
 Special characters can be inserted while doing the replace: \
