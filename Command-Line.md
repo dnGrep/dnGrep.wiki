@@ -18,6 +18,11 @@ The new format, with flags.  When using the flag options, you may use any combin
 
 Arguments:
 
+/sc [scriptName]  
+-sc [scriptName]  
+-script [scriptName]  
+    Runs the script identified by the script name.  The script file must be in the Scripts folder, and the script name is the file name without the .gsc extension. See [[Scripts|Scripting-Commands]] for more information.
+
 /f [folderPath]  
 -f [folderPath]  
 -folder [folderPath]  
