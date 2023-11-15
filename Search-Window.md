@@ -1,18 +1,21 @@
 The Search window is the main application window.
 
-The menu at the top of the window includes "[[Undo]]" button (enabled after replace is performed), "[[Options]]" button, "[[Bookmarks]]" button, and "About" button.
+The menu at the top of the window includes "[[Undo]]" button (enabled after replacing is performed), "[[Settings]]" menu, "[[Scripts|Scripting-commands]]" menu, "[[Bookmarks]]" button, and "[[About|About-menu]]" menu.
 
 <img src="https://github.com/dnGrep/dnGrep/wiki/Images/top-menu.png" width="600"/>
 
 ## Where to search
 
 "Search in" section specifies the folder, file, or multiple folders/files that will be searched. \
-Use browse ("…") button to select a folder or files, or type the path in the text field.  \
-To search multiple folders or files, separate the paths with a comma or semicolon. 
+Use browse ("…") button to select a folder or files or type the path in the text field.
+
+***Tip***: To search multiple folders or files, separate the paths with a comma or semicolon. 
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-in-panel.png)
 
 ***Tip***: Drag and drop a folder from Windows Explorer onto the dnGrep window to set the search location.
+
+***Tip***: Hold the Ctrl key down when dropping a folder to add it to the search location.
 
 ***Tip***:  When "Folder" field is empty and directory path is in the clipboard, directory in the clipboard would be selected when browse ("…") button is clicked.
 
@@ -46,10 +49,12 @@ Filter panel contains file-based filters including:
   * Include binary files - when selected binary files are included in the search
   * Follow symbolic links - when selected, the file search will follow the links to additional directories
   * Date and time range - by file creation time or last modified time
-  * Use .gitignore (shown if [[git|https://git-scm.com/]] is installed) - excludes files and folders as specified in .gitignore
-  * Encoding - can be used to specify file encoding; default value is "Auto detection"
   * Patten type - Regular expression, Wildcard, or Everything (shown if [[Everything|https://www.voidtools.com/]] is installed) applies to the "Patterns to match" and "Patterns to exclude" fields.
+  * Filter - select a file filter to exclude files by pattern
+  * Use .gitignore (shown if [[git|https://git-scm.com/]] is installed) - excludes files and folders as specified in .gitignore
+  * Skip remote cloud storage files - to skip One Drive and similar storage.
   * Search parallel - enables or disables multi-threaded searches.
+  * Encoding - can be used to specify file encoding; default value is "Auto detection"
 
 ## What to search for
 
@@ -81,17 +86,17 @@ There is an [[option|Result-Panel-Customization]] to enable/disable this feature
 
 ## Search Results
 
-The "Search" button starts search process. Search can be stopped at any time by clicking on "Cancel" button. 
+The "Search" button starts search process. Search can be paused or stopped at any time by clicking on "Pause" or "Cancel" buttons. 
 
 Once a search has been run, a "Search in results" check box becomes available to limit the next search to just the current result files. \
-The "Replace" button starts replace process (see [[Search/Replace|Search-and-Replace]] section for more details). \
+The "Replace" button starts the replace process (see [[Search/Replace|Search-and-Replace]] section for more details). \
 The "Undo" menu item can be used once replace is complete to rollback any changes (see [[Undo]] section for more details).
 
 The results are shown in a tree - expand the file node to see the results. \
-The results contain lines with matches and a configurable number context lines shown in gray text. \
+The results contain lines with matches and a configurable number of context lines shown in gray text. \
 The line numbers are shown on the left, and breaks in the line numbering are separated with a horizontal line.  
 
-The __F3__ and __F4__ keys will move to the next and previous matches in the results.
+The __F3__ and __Shift+F3__ keys will move to the next match and first match in the next file in the results.  The __F4__ and __Shift+F4__ keys move to the previous match and the last match in the previous file in the results.
 
 If the "Preview file" option is enabled, selecting a file or line from a file will open the file in the [[Preview Window|Preview-Window]].
 
@@ -113,7 +118,7 @@ Click the expander button to hide or show the panel.  Options include:
   * Show context lines - enable or disable showing extra lines before and after the matched line. Changes to this option will be applied in the next search.
   * Zoom - adjust the text size in the results panel.
 
-The status bar at the bottom of the window indicates search/replace progress as well as the number of files matched and the time it took to perform the search/replace.
+The status bar at the bottom of the window indicates search/replace progress as well as the number of files matched and the time it took to perform the search/replace. IF there were problems reading files (permissions, locks, or errors) while searching the files the exclamation icon is shown.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/results-tree-options.png)
 
