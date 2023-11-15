@@ -8,6 +8,7 @@
   * [[Custom Actions|Custom-Actions]]
   * [[Settings]]
   * [[Bookmarks]]
+  * [[About menu|About]]
   * [[Undo]]
   * [[Archive Search|Archive-Search]]
   * [[Error Log|Error-Log]]
