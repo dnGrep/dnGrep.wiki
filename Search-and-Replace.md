@@ -1,6 +1,8 @@
 ﻿## Specifying file criteria
 First the directory needs to be selected in the "Search in" field by clicking browse `…` button, drag and drop a folder onto the dnGrep window, or [[start from Windows File Explorer|Start-from-Windows-File-Explorer]]. 
 
+You can set multiple start folders by separating them with a comma or semicolon: `C:\repos\dnGrep;C:\repos\AvalonEdit`
+
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-in-panel.png)
 
 <br/>
@@ -19,10 +21,12 @@ Filter panel is accessed by clicking on expander button below the "Folder" path.
   * Binary files - when selected binary files are included in the search
   * Symbolic links - if the file search should follow symbolic links
   * Date and time range - by file creation time or last modified time
-  * Use .gitignore (shown if [[Git|https://git-scm.com/]] is installed) - excludes files and folders as specified in .gitignore
-  * Encoding - can be used to specify file encoding; default value is "Auto detection"
   * Patten type - Regular expression, Wildcard pattern, or Everything (shown if [[Everything|https://www.voidtools.com/]] is installed) applies to the "Patterns to match" and "Patterns to exclude" fields.
+  * File filter section - to choose a filter file to exclude files by path or pattern
+  * Use .gitignore (shown if [[Git|https://git-scm.com/]] is installed) - excludes files and folders as specified in .gitignore
+  * Skip remote cloud storage files - to skip One Drive and similar storage.
   * Search parallel - enables or disables multi-threaded searches.
+  * Encoding - can be used to specify file encoding; default value is "Auto detection"
 
 
 Note: If search pattern is not provided and "Allow searching for file name only" is enabled (see [[Options]]), the application will search for filenames only and will not search the file body.
@@ -48,7 +52,7 @@ When enabled with regular expression mode, Multiline option will be used in [[re
 Next, enter search pattern in the "Search for" field. 
 
 
-*Hint*: Use "Test" to test out regular-expression patterns.
+*Hint*: Use the "Test Expression" button to test out regular-expression patterns.
 
 
 ## Performing search
@@ -64,7 +68,7 @@ In this mode, only files returned in the previous search will be used for search
 
 ## Working with Search Results
 
-The F3 and F4 keys move down and up through the results tree.
+The __F3__ and __Shift+F3__ keys will move to the next match and first match in the next file in the results.  The __F4__ and __Shift+F4__ keys move to the previous match and the last match in the previous file in the results.
 
 Sort the results using the "Sort" button and choosing sort options in the drop down part of the split button.
 

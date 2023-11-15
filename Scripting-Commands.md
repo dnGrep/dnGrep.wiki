@@ -76,6 +76,7 @@ Script commands take one of three forms:
 | copyfiles | | X | copy result files to a new location |
 | movefiles | | X | move results files to a new location |
 | deletefiles | | | delete the result files |
+| copy | | X | copy results files with rename for backup (see notes below for arguments) |
 | expandfilefilters | | X | expand or collapse the file filters panel |
 | maximizeresults | | X | maximize or restore the results panel |
 | expandresultoptions | | X | expand or collapse the result options panel |
@@ -90,7 +91,18 @@ The `replace` command will replace all matches in all writable files. There is n
 
 The `movefiles` and `copyfiles` commands will stop if they encounter an existing file in the destination directory.
 
-The `deletefiles` command can either move files to the Recycle Bin, or delete them permanently depending on the user option setting in the Options dialog.
+The `deletefiles` command can either move files to the Recycle Bin or delete them permanently depending on the user option setting in the Options dialog.
+
+The `copy` command has a different format than the other scripting commands as it has four optional arguments:
+
+`copy -match [pattern] -rename [pattern] -overwrite [True/False] -out [destination]`
+
+The intent of the copy command is to create file backups before modification, but can be used to copy files anywhere, optionally renaming them. The command operates on all files in the current result set. 
+The `-match` and `-rename` arguments are regular expressions. The match pattern should contain a capture group which is referenced in the rename pattern. Using regular expressions with capture groups provides many options for renaming files.
+The default for `-overwrite` is false,
+The default for the `-out` output directory is the same directory as the source file. The path to the destination directory may be a relative path or fully qualified path.
+If the `copy` command cannot copy all files successfully, it will stop the script execution.
+
 
 ***
 **Set command targets and values:**
