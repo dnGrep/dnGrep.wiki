@@ -6,6 +6,7 @@
   * [[Scripts|Scripting-Commands]]
   * [[Boolean operators|Boolean-operators]]
   * [[Custom Actions|Custom-Actions]]
+  * [[Settings]]
   * [[Bookmarks]]
   * [[Undo]]
   * [[Archive Search|Archive-Search]]
