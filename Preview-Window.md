@@ -16,5 +16,6 @@ If the automatic selection is not correct, choose a syntax from the list at the 
 
 ***Tip***: You can search inside the preview window for other text - press Ctrl+F to open the Find box at the top of the preview window.
 
+The colored bars in the vertical scroll bar indicate lines with matches from the original search, and lines with matches from the local search.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/preview-window.png)
