@@ -8,9 +8,9 @@ Click the "Save" button to save the options.
 
 
 The following options are available:
-  * [[Shell integration|Shell-Integration]]
+  * [[Shell integration|Start-from-Windows-File-Explorer]]
   * [[Automatic update notification|Automatic-Update-Notification]]
-  * [[Themes]]
+  * [[Themes|Themes,-Language-and-Fonts]]
   * [[Result panel customization|Result-Panel-Customization]]
   * [[Custom editor integration|Custom-Editor-Integration]]
   * [[Search parameters|Search-Parameters]]
