@@ -3,6 +3,7 @@
   * [[Search Window|Search-Window]]
   * [[Preview Window|Preview-Window]]
   * [[Search/Replace|Search-and-Replace]]
+  * [[File Filters|File-Filters]]
   * [[Scripts|Scripting-Commands]]
   * [[Boolean operators|Boolean-operators]]
   * [[Custom Actions|Custom-Actions]]

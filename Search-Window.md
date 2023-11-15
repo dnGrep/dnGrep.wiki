@@ -50,7 +50,7 @@ Filter panel contains file-based filters including:
   * Follow symbolic links - when selected, the file search will follow the links to additional directories
   * Date and time range - by file creation time or last modified time
   * Patten type - Regular expression, Wildcard, or Everything (shown if [[Everything|https://www.voidtools.com/]] is installed) applies to the "Patterns to match" and "Patterns to exclude" fields.
-  * Filter - select a file filter to exclude files by pattern
+  * Filter - select a [[filter file|File-Filters]] to exclude files by pattern 
   * Use .gitignore (shown if [[git|https://git-scm.com/]] is installed) - excludes files and folders as specified in .gitignore
   * Skip remote cloud storage files - to skip One Drive and similar storage.
   * Search parallel - enables or disables multi-threaded searches.
