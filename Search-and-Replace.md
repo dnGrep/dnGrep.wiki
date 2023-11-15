@@ -22,7 +22,7 @@ Filter panel is accessed by clicking on expander button below the "Folder" path.
   * Symbolic links - if the file search should follow symbolic links
   * Date and time range - by file creation time or last modified time
   * Patten type - Regular expression, Wildcard pattern, or Everything (shown if [[Everything|https://www.voidtools.com/]] is installed) applies to the "Patterns to match" and "Patterns to exclude" fields.
-  * File filter section - to choose a filter file to exclude files by path or pattern
+  * File filter section - to choose a [[filter file|File-Filters]] to exclude files by path or pattern
   * Use .gitignore (shown if [[Git|https://git-scm.com/]] is installed) - excludes files and folders as specified in .gitignore
   * Skip remote cloud storage files - to skip One Drive and similar storage.
   * Search parallel - enables or disables multi-threaded searches.
