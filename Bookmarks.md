@@ -17,6 +17,9 @@ To use an existing bookmark, click the "Bookmarks" menu, and select the bookmark
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/bookmarks.png)
 
+The Name and Description fields are optional. The Name is used to reference a bookmark from a script.
+
+The columns may be reordered and resized the columns to arrange as desired. The settings will be saved and restored.
 
 Bookmarks can be filtered by typing in the "Search" field. Once selected click on "Use" button to load the pattern in the [[search window|Search-Window]].
 
@@ -27,6 +30,7 @@ Bookmarks can be filtered by typing in the "Search" field. Once selected click o
 "Edit" button opens bookmark edit window.
 
 
-![](https://github.com/dnGrep/dnGrep/wiki/Images/bookmark-edit.png)
-
 "Delete" button deletes a bookmark.
+
+
+![](https://github.com/dnGrep/dnGrep/wiki/Images/bookmark-edit.png)
