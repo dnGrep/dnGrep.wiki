@@ -1,6 +1,6 @@
 ﻿Options window can be accessed by clicking "Options..." button on the top.
 
-![](https://github.com/dnGrep/dnGrep/wiki/Images/options-general.png)
+<img src="https://github.com/dnGrep/dnGrep/wiki/Images/options-general.png" width="800"/>
 
 Click the "Save" button to save the options.
 
@@ -9,6 +9,7 @@ Click the "Save" button to save the options.
 
 The following options are available:
   * [[Shell integration|Start-from-Windows-File-Explorer]]
+  * [[Exit]]
   * [[Automatic update notification|Automatic-Update-Notification]]
   * [[Themes|Themes,-Language-and-Fonts]]
   * [[Result panel customization|Result-Panel-Customization]]
