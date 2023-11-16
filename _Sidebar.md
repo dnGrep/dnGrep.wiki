@@ -27,6 +27,7 @@
   * [[Result Panel Customization|Result-Panel-Customization]]
   * [[Custom Editor Integration|Custom-Editor-Integration]]
   * [[Search Parameters|Search-Parameters]]
+  * [[Copy, Move and Delete|Copy,-Move,-and-Delete]]
   * [[Archive and Plugins|Archive-and-Plugin-Options]]
   * [[Report options|Report-Options]]
 * [[Plugins]]
