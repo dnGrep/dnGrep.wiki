@@ -25,4 +25,4 @@ The display font is typically a variable width font such as Segoe UI. The size o
 
 The search results font is typically a fixed width font, but does not need to be. The fixed width fonts are shown in bold in the font selection list.
 
-![](https://github.com/dnGrep/dnGrep/wiki/Images/options-language.png)
+<img src="https://github.com/dnGrep/dnGrep/wiki/Images/options-language.png" width="800"/>
