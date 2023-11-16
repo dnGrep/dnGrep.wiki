@@ -21,6 +21,7 @@
   * [[Byte|Byte-Search-and-Binary-Files]]
 * [[Options]]
   * [[Start from Windows File Explorer|Start-from-Windows-File-Explorer]]
+  * [[Exit]]
   * [[Automatic Update Notification|Automatic-Update-Notification]]
   * [[Themes, Language and Fonts|Themes,-Language-and-Fonts]]
   * [[Result Panel Customization|Result-Panel-Customization]]
