@@ -13,6 +13,7 @@ The following options are available:
   * [[Automatic update notification|Automatic-Update-Notification]]
   * [[Themes|Themes,-Language-and-Fonts]]
   * [[Custom editor integration|Custom-Editor-Integration]]
+  * [[Layout and Personalization|Layout-and-Personalization]]
   * [[Result panel customization|Result-Panel-Customization]]
   * [[Search parameters|Search-Parameters]]
   * [[Archive and Plugins|Archive-and-Plugin-Options]]
