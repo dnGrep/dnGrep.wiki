@@ -15,6 +15,7 @@ The following options are available:
   * [[Custom editor integration|Custom-Editor-Integration]]
   * [[Layout and Personalization|Layout-and-Personalization]]
   * [[Result panel customization|Result-Panel-Customization]]
+  * [[Copy, Move and Delete|Copy,-Move,-and-Delete]]
   * [[Search parameters|Search-Parameters]]
   * [[Archive and Plugins|Archive-and-Plugin-Options]]
   
