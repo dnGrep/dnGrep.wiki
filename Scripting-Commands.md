@@ -1,6 +1,6 @@
 Scripting is a way to automate most of the actions on the dnGrep main window. Scripts may be run from the "Scripts" menu, from the Script Editor, or from a command line argument.
 
-**About Scipts**
+**About Scripts**
 
 Scripts are simple text files with a .gsc file extension using a set of keywords.  
 
@@ -28,7 +28,7 @@ You may include comments and blank lines in the script - comment lines begin wit
 To include spaces a command value, enclose the value in double quotes:  `set serachfor "apples "`
 
 ***
-**Runing Scripts**
+**Running Scripts**
 
 While scripts are running, the dnGrep main window is still active.  The Cancel button or Cancel script menu item will cancel the script.  
 
