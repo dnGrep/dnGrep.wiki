@@ -44,7 +44,7 @@ In dnGrep, plug-ins are used to search binary document files.  These include Wor
 #### PDF to Text  
 PdfToText is an application used to convert PDF files to plain text so dnGrep can search them (it can't search PDF files directly).  This option allows users to fine tune the command line arguments to the PdfToText application to meet their needs. To adjust the PdfToText command line options, first run PdfToText.exe in C:\Program Files\dnGREP\Plugins\PdfSearch with the -h or -? argument to see the list of available command line arguments.  Then modify the command line arguments in the dnGrep Options dialog. The default options will preserve the document layout, and output the text using UTF-8 character encoding with a byte order mark.
 
-When searching PDF text, the results may be shown by line number (of the extacted text file) or by page number (corresponding to the page in the PDF document).
+When searching PDF text, the results may be shown by line number (of the extracted text file) or by page number (corresponding to the page in the PDF document).
 
 ## Plug-in options
 
