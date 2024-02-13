@@ -127,11 +127,13 @@ If the `copy` command cannot copy all files successfully, it will stop the scrip
 | set | includebinary | True / False | Include binary files |
 | set | followsymlinks | True / False | Follow symbolic links |
 | set | filedatefilter | All / Modified / Created | All dates, Modified, Created |
-| set | filetimerange | All / Dates / Hours | Date from / to, or Past hours |
+| set | filetimerange | All / Dates / Minutes / Hours/ Days / Weeks / Months /Years | Date from / to, or Past time range |
 | set | startdate | *date time* | From date as a string (see note below) |
 | set | enddate | *date time* | To date as a string (see note below) |
-| set | hoursfrom | *number* | Past lower limit |
-| set | hoursto | *number* | Past upper limit |
+| set | timerangefrom | *number* | Past lower limit |
+| set | timerangeto | *number* | Past upper limit |
+| set | hoursfrom | *number* | deprecated, use timerangefrom |
+| set | hoursto | *number* | deprecated, use timerangeto |
 | set | searchtype | Regex / XPath / PlainText / Soundex / Hex | Regular expression, XPath, Text, Phonetic, Byte |
 | set | searchfor | *pattern* | Search for |
 | set | replacewith | *text* | Replace with |
