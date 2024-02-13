@@ -2,7 +2,11 @@ dnGrep searches plain text files - it cannot directly search binary file formats
 
 dnGrep ships with plugins for Word, Excel, PowerPoint and PDF.  But what about other document formats?  There are applications written in Java, Python, JavaScript and other languages that can extract text from document files, but they often require installation and configuration beyond what can be delivered with the dnGrep installer - [Apache Tika](https://tika.apache.org/) is a good example.
 
-If you install an application like Tika on your computer, you can add a simple configuration file to the dnGrep installation to tell dnGrep how to call it and which file types it can handle. The configuration file must have a `.plugin` extension and be put in the `Plugins` folder or a new folder under the `Plugins` folder, such as `C:\Program Files\dnGrep\Plugins\Tika`. This file location will depend on where you installed dnGrep from the msi or zip download.
+**See the links at the bottom of this page for application that can be used as plugins with dnGrep.** 
+
+If you find other applications that are useful for extracting text, please let other users know by creating an issue or discussion on the dnGrep github page and it can be linked here. 
+
+After you install an application like Tika on your computer, you can add a simple configuration file to the dnGrep installation to tell dnGrep how to call it and which file types it can handle. The configuration file must have a `.plugin` extension and be put in the `Plugins` folder or a new folder under the `Plugins` folder, such as `C:\Program Files\dnGrep\Plugins\Tika`. This file location will depend on where you installed dnGrep from the msi or zip download.
 
 Here is an example plugin file named `dnGrep.Tika.plugin`:
 
@@ -35,8 +39,12 @@ The parts of the file are:
 * Check the dnGrep's Grep_Error_Log.xml file for error messages until you get the plugin working.  There is a link to the log file directory on the dnGrep "About" menu: "Application data and logs".
 
  
-### Note about extensions and plugins 
+### Important note about extensions and plugins 
 
 A file extension should be associated with only one active plugin or archive, otherwise the behavior will be unpredictable.  For example, epub is one of the standard archive extensions in dnGrep - to use Tika with epub files, the epub extension must be removed from the list of Archive extensions in the dnGrep Options dialog.  Similarly, Tika can extract text from the old-style Word .doc files, but to use Tika on these files the standard Word plugin should be disabled in the dnGrep Options dialog.  
 
 
+
+### Plugins you can configure
+
+Using [Tika with dnGrep](https://github.com/dnGrep/dnGrep/discussions/1049) discussion page.
