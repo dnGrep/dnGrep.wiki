@@ -34,5 +34,6 @@
   * [[Word and Excel Search|Open-XML-Search]]
   * [[Microsoft Word Search|Microsoft-Word-Search]]
   * [[PDF Search|PDF-Search]]
+  * [[Bring your own plugin|Bring-Your-Own-Plugin]]
 * [[Developer Documentation|Developer-Documentation]]
   * [[Translate dnGrep|Translate-dnGrep]]
