@@ -1,9 +1,8 @@
-dnGrep searches plain text files - it does not know what to do with binary file formats like PDF, Word, and Excel.  That's where plugins come in - plugins extract plain text from the document files into the format that dnGrep can search. 
+dnGrep searches plain text files - it cannot directly search binary file formats like PDF, Word, and Excel.  That's where plugins come in - plugins extract plain text from the document files into the format that dnGrep can search. 
 
 dnGrep ships with plugins for Word, Excel, PowerPoint and PDF.  But what about other document formats?  There are applications written in Java, Python, JavaScript and other languages that can extract text from document files, but they often require installation and configuration beyond what can be delivered with the dnGrep installer - [Apache Tika](https://tika.apache.org/) is a good example.
 
-If you install the Tika application on your computer, you can add a simple configuration file to the dnGrep installation to tell dnGrep how to use it. The configuration file must have a `.plugin` extension and be put in the `Plugins` folder or a new folder under the `Plugins` folder, 
-such as `C:\Program Files\dnGrep\Plugins\Tika`, or where you installed dnGrep from the msi or zip download.
+If you install an application like Tika on your computer, you can add a simple configuration file to the dnGrep installation to tell dnGrep how to call it and which file types it can handle. The configuration file must have a `.plugin` extension and be put in the `Plugins` folder or a new folder under the `Plugins` folder, such as `C:\Program Files\dnGrep\Plugins\Tika`. This file location will depend on where you installed dnGrep from the msi or zip download.
 
 Here is an example plugin file named `dnGrep.Tika.plugin`:
 
