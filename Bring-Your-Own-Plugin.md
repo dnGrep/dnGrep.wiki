@@ -53,4 +53,5 @@ A file extension should be associated with only one active plugin or archive, ot
 ### Plugins you can configure
 
 Using [Tika with dnGrep](https://github.com/dnGrep/dnGrep/discussions/1049) discussion page.
+
 Using [Msg2txt with dnGrep](https://github.com/dnGrep/dnGrep/discussions/1112) discussion page.
