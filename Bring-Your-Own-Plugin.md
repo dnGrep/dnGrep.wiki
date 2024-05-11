@@ -2,7 +2,7 @@ dnGrep searches plain text files - it cannot directly search binary file formats
 
 dnGrep ships with plugins for Word, Excel, PowerPoint and PDF.  But what about other document formats?  There are applications written in Java, Python, JavaScript and other languages that can extract text from document files, but they often require installation and configuration beyond what can be delivered with the dnGrep installer - [Apache Tika](https://tika.apache.org/) is a good example.
 
-**See the links at the bottom of this page for application that can be used as plugins with dnGrep.** 
+**See the links at the bottom of this page for applications that can be used as plugins with dnGrep.** 
 
 If you find other applications that are useful for extracting text, please let other users know by creating an issue or discussion on the dnGrep github page and it can be linked here. 
 
@@ -24,7 +24,12 @@ The parts of the file are:
 
 **Application** - the name of the application to run, with extension. It must not include any arguments. The application is required, and must be on the system path, in the working directory, or include a full path to the application on this line. 
 
-**Arguments** - arguments to pass to the application when it is called - include all the arguments you need. There are two substitution strings that dnGrep will fill in with appropriate values: `{inputFile}` (required) and `{outputFile}` (optional). They should be quoted in the Arguments string as shown above. If the `{outputFile}` is not included in the Arguments, dnGrep will assume the application writes the extracted text to standard output and dnGrep will read it there.
+**Arguments** - arguments to pass to the application when it is called - include all the arguments you need. There are two substitution strings that dnGrep will fill in with appropriate values: `{inputFile}` (required) and `{outputFile}` (optional). They should be quoted in the Arguments string as shown above. If the `{outputFile}` is not included in the Arguments, dnGrep will assume the application writes the extracted text to standard output and dnGrep will read it there. 
+
+dnGrep puts the extracted text files in a temporary so they can be removed easily. The `{outputFile}` will be the full path and file name of the temporary file. When searching a file named "OriginalFile.odt", the temp file will be like this, with unique characters added in case the same file name appears in more than on search directory:
+```
+C:\Users\user\AppData\Local\Temp\dnGrep-temp-Ujvs0ddVIHTR\dnGREP-Tika\OriginalFile_dv35dzex.txt
+```
 
 **WorkingDirectory** - the folder where the application will be run. This is optional and will default to the folder where the .plugin file is located. It is not required, but you can put the application file, jar files, script files and any other files you need in the working directory.
 
@@ -48,3 +53,5 @@ A file extension should be associated with only one active plugin or archive, ot
 ### Plugins you can configure
 
 Using [Tika with dnGrep](https://github.com/dnGrep/dnGrep/discussions/1049) discussion page.
+
+Using [Msg2txt with dnGrep](https://github.com/dnGrep/dnGrep/discussions/1112) discussion page.
