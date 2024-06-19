@@ -137,6 +137,7 @@ If the `copy` command cannot copy all files successfully, it will stop the scrip
 | set | searchtype | Regex / XPath / PlainText / Soundex / Hex | Regular expression, XPath, Text, Phonetic, Byte |
 | set | searchfor | *pattern* | Search for |
 | set | replacewith | *text* | Replace with |
+| set | global | True / False | Global |
 | set | casesensitive | True / False | Case sensitive |
 | set | wholeword | True / False | Whole word |
 | set | multiline | True / False | Multiline |
