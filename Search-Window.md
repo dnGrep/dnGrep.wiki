@@ -74,6 +74,7 @@ Search panel contains primary search criteria including search type:
 "Replace with" - enter the text to use in the replace operation
 
 Search panel contains options to modify the search:
+  * Global - when true/checked will return all matches in each file and when false/unchecked will return just the first match in each file. This option works for both Regular Expressions and Plain Text searches.
   * Case sensitive options enables to select whether case sensitive matching should be used when searching in plain text as well as regex mode. 
   * Whole word option will limit matches to whole words.
   * Multiline option allows to match multiple lines in the search pattern. When enabled with regex mode, Multiline option will be used in [[regular expressions|Regular-Expressions]] engine.
