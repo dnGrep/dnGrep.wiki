@@ -41,7 +41,8 @@ Once the file criteria are specified five search methods become available for fi
   * [[Byte|Byte-Search-and-Binary-Files]]: search for a sequence of bytes in binary or text files
 
 
-In additional to the five methods, three additional options are available for plain text, regular expression, and phonetic searches: case sensitive, multiline, and whole word. 
+In additional to the five methods, additional options are available for some search types: global, case sensitive, multiline, and whole word.
+  * Global - when true returns all matches in each file, and when false returns only the first match in each file. Global is not implemented in the .NET regular expression language, so dnGrep has been modified to include it for both Regular Expression and Text searches (it is not used for XPath, Phonetic, or Byte searches). Unchecking Global will stop searching each file after the first match is found. This is useful if you are looking for a particular match with a regular expression. Setting Global to false can make searches much faster if you do not need all the matches. 
   * Multiline option allows to match multiple lines in the search pattern. \
 When enabled with regular expression mode, Multiline option will be used in [[regular expressions|Regular-Expressions]] engine.
   * Match dot as new line option is also available in regular expression mode. Also known as "Singleline", this option treats the whole file as a single string with no line breaks.
