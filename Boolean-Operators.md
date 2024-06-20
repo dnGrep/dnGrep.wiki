@@ -61,4 +61,4 @@ Regex Replace is far more complicated with many special cases, and is not suitab
 &nbsp; \
 &nbsp;
 
-![](https://github.com/dnGrep/dnGrep/wiki/Images/bolean-operators.png)
+![](https://github.com/dnGrep/dnGrep/wiki/Images/boolean-operators.png)
