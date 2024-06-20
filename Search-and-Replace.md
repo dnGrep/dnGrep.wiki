@@ -57,7 +57,7 @@ Next, enter search pattern in the "Search for" field.
 
 
 ## Performing search
-Initial search is performed by clicking "Search" button.
+Initial search is performed by clicking "Search" button. Clicking the Search button will perform a full search. The option drop-down will do a search stopping after the first match or pause after five matches. The number of matches to stop or pause is configurable in the Options dialog.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-button.png)
 
@@ -71,7 +71,7 @@ In this mode, only files returned in the previous search will be used for search
 
 The __F3__ and __Shift+F3__ keys will move to the next match and first match in the next file in the results.  The __F4__ and __Shift+F4__ keys move to the previous match and the last match in the previous file in the results.
 
-Sort the results using the "Sort" button and choosing sort options in the drop down part of the split button.
+Sort the results using the "Sort" button and choosing sort options in the drop-down part of the split button.
 
 Search result tree will show all matched strings highlighted. \
 Use "Show results in context" property below the results panel or in [[Options]] to show several lines above and below the matched line for context. 
