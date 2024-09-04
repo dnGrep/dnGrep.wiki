@@ -85,6 +85,14 @@ Search panel contains options to modify the search:
 ***Tip***:  if you leave the "Search for" field empty, dnGrep will find and list all the files that match the file filter criteria. \
 There is an [[option|Result-Panel-Customization]] to enable/disable this feature.
 
+### Search for multiple patterns/text:
+
+You can use [[Boolean operators|Boolean-operators]]. Do you have many search terms? You can use file as search input to search for many patterns and generate one result set. This works with regular expressions or text search. In the 'Search for' field enter the full path to a local input file with the `file://` URL prefix like this:
+```
+file://C:\testFiles\issue1142\searchfor.txt
+```
+The input file is a plain text file. Put each search pattern or search text on a separate line in the file. Empty lines will be skipped, but no comments or other text are allowed. dnGrep will search each file with all of the search patterns and combine the matches found in the results. 
+
 ## Search Results
 
 The "Search" button starts search process. Search can be paused or stopped at any time by clicking on "Pause" or "Cancel" buttons. 
