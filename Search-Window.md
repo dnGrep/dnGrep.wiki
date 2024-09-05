@@ -124,7 +124,7 @@ Below the results panel there is an expandable panel to customize the results. \
 Click the expander button to hide or show the panel.  Options include:
   * Highlight matches - enable or disable highlighting the match text background.
   * Highlight groups - if a regular expression contains capture groups, This option will be highlight the groups.
-  * Show context lines - enable or disable showing extra lines before and after the matched line. Changes to this option will be applied in the next search.
+  * Show context lines - enable or disable showing extra lines before and after the matched line. dnGrep will always cache the lines before and lines after, and you can toggle the context lines on and off using the Show context lines checkbox. If you never want to see context lines and do not want the overhead of caching them, set the lines before and lines after to zero. 
   * Zoom - adjust the text size in the results panel.
 
 The status bar at the bottom of the window indicates search/replace progress as well as the number of files matched and the time it took to perform the search/replace. IF there were problems reading files (permissions, locks, or errors) while searching the files the exclamation icon is shown.
