@@ -5,6 +5,8 @@
 ### Custom editor
 This field should contain a full path to a text editor such as Notepad, Notepad++, Vim or VS Code.
 
+You can configure multiple custom editors or external viewers to open files from the search results. You can use these two ways: 1) all the configured editors will be shown on the results tree context menu to open the selected file; or 2) you can optionally associate each custom editor with a set file extensions and these will be used to determine which custom editor to use to open a file when you double click on a result line, or middle mouse click on a file or result line.
+
 #### Arguments
 This field should contain any optional command line arguments. Special keywords may be used to pass in the file name and line number.
   * %file - will be replaced with the full path to a matched file
