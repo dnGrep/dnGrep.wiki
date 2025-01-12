@@ -2,7 +2,7 @@
   * [[Quick Start|Quick-Start]]
   * [[Search Window|Search-Window]]
   * [[Preview Window|Preview-Window]]
-  * [[Search|Search-and-Replace]]
+  * [[Search]]
   * [[Replace]]
   * [[File Filters|File-Filters]]
   * [[Scripts|Scripting-Commands]]
