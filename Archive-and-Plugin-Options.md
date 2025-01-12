@@ -14,6 +14,8 @@ However, for some archive types, you may want to open the archive itself in the 
 
 In dnGrep, plug-ins are used to search binary document files.  These include Word, Excel, PowerPoint, and PDF files. dnGrep cannot search these files directly, so it runs some process to extract text from the document, and then search the text.  The tools for extracting text have some options to control how the text is extracted.
 
+See also: [[Plugin Cache|Plugin-cache]]
+
 ### Word (docx) documents
 
 <img src="https://github.com/dnGrep/dnGrep/wiki/Images/options-word.png" width="800"/>
