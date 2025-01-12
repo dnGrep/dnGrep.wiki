@@ -32,7 +32,7 @@
   * [[Archive and Plugins|Archive-and-Plugin-Options]]
   * [[Report options|Report-Options]]
 * [[Plugins]]
-  * [[Plugin Cache|PluginCache]]
+  * [[Plugin Cache|Plugin-Cache]]
   * [[Word and Excel Search|Open-XML-Search]]
   * [[Microsoft Word Search|Microsoft-Word-Search]]
   * [[PDF Search|PDF-Search]]
