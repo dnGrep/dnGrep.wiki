@@ -29,6 +29,7 @@
   * [[Themes, Language and Fonts|Themes,-Language-and-Fonts]]
   * [[Result Panel Customization|Result-Panel-Customization]]
   * [[Custom Editor Integration|Custom-Editor-Integration]]
+  * [[Directories]]
   * [[Search Parameters|Search-Parameters]]
   * [[Layout and Personalization|Layout-and-Personalization]]
   * [[Copy, Move and Delete|Copy,-Move,-and-Delete]]
