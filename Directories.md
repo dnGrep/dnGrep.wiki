@@ -10,6 +10,8 @@ There are two paths, one for all the settings files and a second for log files. 
 
 It is recommended to create directories exclusively for dnGrep files and avoid mixing them with other data.
 
+If you choose to move either directory, dnGrep will create a file "dnGrep.config.xml" in the default directory that contains the paths to the new directories.
+
 When changing the directories:
 - If the new directory already contains dnGrep files, they will be backed up in a zip file before the current instance of dnGrep starts using it. 
 - The application will ask if you want to copy the existing files to the new location. If you choose Yes, the application will ask which file to keep for each file with conflicts.
