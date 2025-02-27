@@ -1,5 +1,5 @@
 | Window | Label | Command |
 | --- | :---: | :---: |
-| Main | Open | <div translate="no">OpenFilesCommand</div> |
-| Main | Open containing folder | <div translate="no">OpenContainingFolderCommand</div> |
-| Main | Rename file | <div translate="no">RenameFileCommand</div> | 
+| Main | Open | <p translate="no">OpenFilesCommand</p> |
+| Main | Open containing folder | <p translate="no">OpenContainingFolderCommand</p> |
+| Main | Rename file | <p translate="no">RenameFileCommand</p> | 
