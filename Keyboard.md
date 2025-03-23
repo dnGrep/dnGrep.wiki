@@ -2,7 +2,7 @@ The Keyboard Shortcuts dialog allows you to identify keyboard shortcuts for dnGr
 
 Open the Keyboard Shortcuts dialog from the Settings - Keyboard menu.
 
-In dnGrep there are six contexts for keyboard shortcuts:
+You can reuse shortcut keys in different contexts, depending on what window and control has input focus. In dnGrep there are six contexts for keyboard shortcuts:
 - Main dnGrep window
 - Replace window
 - Bookmarks window
@@ -10,9 +10,9 @@ In dnGrep there are six contexts for keyboard shortcuts:
 - Preview window
 - Text input boxes
 
-You can customize the keyboard shortcuts in the first four window, but the Preview window and Text input shortcuts are fixed. 
+You can customize the keyboard shortcuts in the first four window contexts, but the Preview window and Text input shortcuts are fixed. 
 
-The **Preview window** shortcuts are:
+### Preview window shortcuts
 
 | Command | Shortcut |
 | --- | --- |
@@ -22,7 +22,7 @@ The **Preview window** shortcuts are:
 | Find Previous | Shift+F3|
 | Close Find | Esc |
 
-The **Text input** shortcuts are:
+### Text input shortcuts
 | Command | Shortcut |
 | --- | --- |
 | Cut| Ctrl+X |
@@ -31,20 +31,25 @@ The **Text input** shortcuts are:
 | Make Uppercase | Ctrl+Shift+U |
 | Make Lowercase | Ctrl+U |
 
+### Customizable Contexts and Commands
+
 The table below lists all commands for the four customizable contexts.
 
 The **F1** key is reserved for the Help command.
 
 You can't assign the following keys as part of a keyboard shortcut:
 
-Enter, Tab, Caps Lock
-PrntScn/SysRq, ScrLk, Pause/Break
-Insert, Home, End, Pg Up, Pg Dn
-The Windows logo key, the Application key, any of the Arrow keys
-NumLock, Backspace, or Clear on the numeric keypad
-The Ctrl+Alt+Delete key combination
+> Enter, Tab, Caps Lock, NumLock,     
+> PrntScn, ScrLk, Pause/Break,     
+> The Windows logo key, the Application (menu) key,      
+> Insert, Backspace, or Clear on the numeric keypad,     
+> The Ctrl+Alt+Delete key combination,     
+> Key combinations that are defined in the global Windows context.     
 
+These keys cannot be used alone, but can be used in combination with Ctrl, Shift and/or Alt:
+> Home, End, PgUp, PgDn, the Arrow keys, the letter keys     
 
+Below are all the dnGrep commands, by context. Most commands are associated with a menu item, context menu item or button, but some are invoked only through the keyboard shortcut.
 
 | Window | Button or Menu Label | Command | Default Key | Notes |
 | --- | --- | --- | --- | --- |
