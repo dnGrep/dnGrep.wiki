@@ -1,3 +1,51 @@
+The Keyboard Shortcuts dialog allows you to identify keyboard shortcuts for dnGrep commands and customize those shortcuts. 
+
+Open the Keyboard Shortcuts dialog from the Settings - Keyboard menu.
+
+In dnGrep there are six contexts for keyboard shortcuts:
+- Main dnGrep window
+- Replace window
+- Bookmarks window
+- Script editor
+- Preview window
+- Text input boxes
+
+You can customize the keyboard shortcuts in the first four window, but the Preview window and Text input shortcuts are fixed. 
+
+The **Preview window** shortcuts are:
+
+| Command | Shortcut |
+| --- | --- |
+| Copy | Ctrl+C |
+| Find | Ctrl+F |
+| Find Next | F3 |
+| Find Previous | Shift+F3|
+| Close Find | Esc |
+
+The **Text input** shortcuts are:
+| Command | Shortcut |
+| --- | --- |
+| Cut| Ctrl+X |
+| Copy | Ctrl+C |
+| Paste| Ctrl+V |
+| Make Uppercase | Ctrl+Shift+U |
+| Make Lowercase | Ctrl+U |
+
+The table below lists all commands for the four customizable contexts.
+
+The **F1** key is reserved for the Help command.
+
+You can't assign the following keys as part of a keyboard shortcut:
+
+Enter, Tab, Caps Lock
+PrntScn/SysRq, ScrLk, Pause/Break
+Insert, Home, End, Pg Up, Pg Dn
+The Windows logo key, the Application key, any of the Arrow keys
+NumLock, Backspace, or Clear on the numeric keypad
+The Ctrl+Alt+Delete key combination
+
+
+
 | Window | Button or Menu Label | Command | Default Key | Notes |
 | --- | --- | --- | --- | --- |
 | Main | Open | `OpenFiles` |  | Open selected files with their Windows default application |
