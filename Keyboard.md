@@ -133,10 +133,10 @@ Below are all the dnGrep commands, by context. Most commands are associated with
 | Bookmarks | Duplicate | `Duplicate` |  |  |
 | Bookmarks | Delete | `Delete` |  |  |
 | Bookmarks | Use | `UseBookmark` | Control+B |  |
-| Bookmarks |  | `MoveToTop` | Shift+Alt+Up | Move the selected row to the top of the Bookmarks list |
-| Bookmarks |  | `MoveUp` | Alt+Up | Move the selected row to up in the Bookmarks list |
-| Bookmarks |  | `MoveDown` | Alt+Down | Move the selected row down in the Bookmarks list |
-| Bookmarks |  | `MoveToBottom` | Shift+Alt+Down | Move the selected row to the bottom of the Bookmarks list |
+| Bookmarks | Move to top | `MoveToTop` | Shift+Alt+Up | Move the selected row to the top of the Bookmarks list |
+| Bookmarks | Move up | `MoveUp` | Alt+Up | Move the selected row to up in the Bookmarks list |
+| Bookmarks | Move down | `MoveDown` | Alt+Down | Move the selected row down in the Bookmarks list |
+| Bookmarks | Move to bottom | `MoveToBottom` | Shift+Alt+Down | Move the selected row to the bottom of the Bookmarks list |
 | | | | | |
 | Script Editor | New | `New` | Control+N |  |
 | Script Editor | Save | `Save` | Control+S |  |
