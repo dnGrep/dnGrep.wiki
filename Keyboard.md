@@ -2,6 +2,19 @@ The Keyboard Shortcuts dialog allows you to identify keyboard shortcuts for dnGr
 
 Open the Keyboard Shortcuts dialog from the Settings - Keyboard menu.
 
+To set a keyboard shortcut:
+- Select the command in the top list
+- Click in the Press shortcut keys text box
+- Press the key combination you want to use
+- Note if the key combination is already used, re-assigning the keys will remove it from the previous command
+- Click Assign to apply this key combination to the selected command
+
+To remove a keyboard shortcut:
+- Select the command in the top list
+- Click Remove to un-assign the key combination
+
+### Key Contexts
+
 You can reuse shortcut keys in different contexts, depending on what window and control has input focus. In dnGrep there are six contexts for keyboard shortcuts:
 - Main dnGrep window
 - Replace window
