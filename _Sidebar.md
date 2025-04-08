@@ -35,6 +35,7 @@
   * [[Copy, Move and Delete|Copy,-Move,-and-Delete]]
   * [[Archive and Plugins|Archive-and-Plugin-Options]]
   * [[Report options|Report-Options]]
+* [[Keyboard Shortcuts|Keyboard]]
 * [[Plugins]]
   * [[Plugin Cache|Plugin-Cache]]
   * [[Word and Excel Search|Open-XML-Search]]
