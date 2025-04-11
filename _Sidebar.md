@@ -5,6 +5,7 @@
   * [[Search]]
   * [[Replace]]
   * [[Search Performance|Search-Performance]]
+  * [[Configure Everything|Everything-Configuration]]
   * [[File Filters|File-Filters]]
   * [[Scripts|Scripting-Commands]]
   * [[Boolean operators|Boolean-operators]]
