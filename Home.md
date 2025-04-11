@@ -18,7 +18,7 @@ dnGREP searches files for lines matching a given [[regular expression|Regular-Ex
   * [[Undo]] functionality
   * Optional integration with text editor (like Notepad++, GVim or VS Code)
   * Optional integration with file diff tool (like WinMerge or Beyond Compare)
-  * Optional integration with [[Everything|https://www.voidtools.com/]] search tool
+  * Optional integration with [[Everything|https://www.voidtools.com/]] search tool - see how to [[configure Everything|Everything-Configuration]] in dnGrep
   * [[Bookmarks]] (ability to save file filters and search options for the future)
   * Test form for regular expression patterns
   * Search result highlighting
