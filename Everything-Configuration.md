@@ -16,5 +16,7 @@ When Everything is installed, dnGrep detects it at startup and adds an "Everythi
 
 <img src="https://github.com/dnGrep/dnGrep/wiki/Images/file-filter.png" width="960"/>
 
+test
+
 
 
