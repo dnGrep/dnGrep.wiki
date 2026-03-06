@@ -1,5 +1,3 @@
-# Everything Configuration
-
 [Everything](https://www.voidtools.com/) is a file indexing application that can dramatically improve search performance in dnGrep. Instead of recursively scanning directories and applying file filters, dnGrep can use Everything's index to instantly look up matching files.
 
 > **When is Everything most useful?**
