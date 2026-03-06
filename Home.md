@@ -22,7 +22,7 @@ dnGREP searches files for lines matching a given [[regular expression|Regular-Ex
   * [[Bookmarks]] (ability to save file filters and search options for the future)
   * Test form for regular expression patterns
   * Search result highlighting
-  * Search result preview with syntax highlighting
+  * Search result preview with [[syntax highlighting|syntax-highlighting]]
   * Save search results
   * Light and dark themes
   * Translations in several languages
