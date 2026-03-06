@@ -22,6 +22,8 @@ The colors defined in `.xshd` files are designed to be dynamic, ensuring readabi
 
 * Dark Themes: dnGrep automatically inverts these colors to ensure they remain visible against a black/dark background.
 
+The color inversion preserves the hue and moves the overall brightness to the opposite end of the spectrum.
+
     > Pro Tip: Not all colors invert perfectly. For the best results, we recommend testing your custom syntax definitions in both light and dark themes to ensure the contrast remains high and the text is legible.
 
 ### Troubleshooting: Visibility & Color Inversion
@@ -29,9 +31,7 @@ If your syntax highlighting looks great in one theme but is hard to read in anot
 
 * **Avoid "Middle" Grays**: Mid-range grays (Hex: \#808080) often lack enough contrast against both white and black backgrounds. Opt for darker grays for light themes, which will invert to lighter grays for dark themes.
 
-* **The "Yellow" Trap**: Bright yellows are highly visible on dark backgrounds but can be nearly invisible on white. If you use a color like Yellow, ensure it has enough saturation or a slight orange tint to remain legible in Light Mode.
-
-* **Saturated Blues**: Pure, dark blues (Hex: \#0000FF) can become neon-bright when inverted. If the color feels "vibrant" or distracting in Dark Mode, try a slightly muted shade.
+* **Avoid Light Blues**: Light blues for a white background become dark when the brightness is inverted. Dark blues are very difficult to read on a dark background.
 
 * Test the "Ghost" Effect: If text seems to disappear when you switch themes, the color's inverted value likely matches the background too closely.
 
