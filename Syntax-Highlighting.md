@@ -24,7 +24,7 @@ The colors defined in `.xshd` files are designed to be dynamic, ensuring readabi
 
 The color inversion preserves the hue and moves the overall brightness to the opposite end of the spectrum.
 
-    > Pro Tip: Not all colors invert perfectly. For the best results, we recommend testing your custom syntax definitions in both light and dark themes to ensure the contrast remains high and the text is legible.
+> Pro Tip: Not all colors invert perfectly. For the best results, we recommend testing your custom syntax definitions in both light and dark themes to ensure the contrast remains high and the text is legible.
 
 ### Troubleshooting: Visibility & Color Inversion
 If your syntax highlighting looks great in one theme but is hard to read in another, check for these common issues:
