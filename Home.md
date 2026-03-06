@@ -1,33 +1,50 @@
-dnGREP is a "[[grep|http://en.wikipedia.org/wiki/Grep]]" utility for Windows. \
-dnGREP searches files for lines matching a given [[regular expression|Regular-Expressions]], text, or [[XPath]] pattern and returns the match in the results tree.
+dnGREP is a powerful grep utility for Windows with a graphical interface.
+It searches files for lines matching a given [[regular expression|Regular-Expressions]], text, or [[XPath]] pattern and returns matches in a results tree.
 
-### Light Theme
+## Table of Contents
+- [Getting Started](#getting-started)
+- [Features](#features)
+- [Screenshots](#screenshots)
 
-![](https://github.com/dnGrep/dnGrep/wiki/Images/grep-main.png)
+## Getting Started
+1. Download the latest release from the [Releases page](https://github.com/dnGrep/dnGrep/releases).
+2. Install or extract the application.
+3. Launch dnGREP, enter a search pattern, select a folder, and click **Search**.
+
+For more details, see [[Start from Windows File Explorer|Start-from-Windows-File-Explorer]].
 
 ## Features
-  * [[Start from Windows File Explorer|Start-from-Windows-File-Explorer]]
-  * Search for files in archives - ZIP, 7z, RAR, JAR, and many more
-  * Plain text/[[Regular expression|Regular-Expressions]]/[[XPath]] search (including case-insensitive search)
-  * [[Phonetic]] search (using Bitap and Needleman-Wunch algorithms)
-  * Search for byte sequences in binary or text files
-  * File move/copy/delete actions
-  * Search MS Word, Excel and PowerPoint documents
-  * Search PDF documents
-  * Replace in plain text files - does not replace in binary file formats such as Word, Excel, PowerPoint, PDF, ebooks, files in archives, images, audio files, or executable files
-  * [[Undo]] functionality
-  * Optional integration with text editor (like Notepad++, GVim or VS Code)
-  * Optional integration with file diff tool (like WinMerge or Beyond Compare)
-  * Optional integration with [[Everything|https://www.voidtools.com/]] search tool - see how to [[configure Everything|Everything-Configuration]] in dnGrep
-  * [[Bookmarks]] (ability to save file filters and search options for the future)
-  * Test form for regular expression patterns
-  * Search result highlighting
-  * Search result preview with [[syntax highlighting|syntax-highlighting]]
-  * Save search results
-  * Light and dark themes
-  * Translations in several languages
-  * and more…
+
+### Search
+- Plain text, [[Regular expression|Regular-Expressions]], and [[XPath]] search (including case-insensitive)
+- [[Phonetic]] search (using Bitap and Needleman-Wunch algorithms)
+- Search for byte sequences in binary or text files
+- Search in archives — ZIP, 7z, RAR, JAR, and many more
+- Search MS Word, Excel, PowerPoint, and PDF documents
+
+### Actions
+- Replace in plain text files (does not replace in binary formats such as Word, Excel, PDF, ebooks, archives, images, audio, or executables)
+- File move, copy, and delete actions
+- [[Undo]] functionality
+
+### Integrations
+- [[Start from Windows File Explorer|Start-from-Windows-File-Explorer]]
+- Optional text editor integration (Notepad++, GVim, VS Code, etc.)
+- Optional file diff tool integration (WinMerge, Beyond Compare, etc.)
+- Optional [[Everything|https://www.voidtools.com/]] integration — see [[configure Everything|Everything-Configuration]]
+
+### User Interface
+- Search result highlighting and preview with [[syntax highlighting|syntax-highlighting]]
+- Light and dark themes
+- Translations in several languages
+- [[Bookmarks]] — save file filters and search options
+- Test form for regular expression patterns
+- Save search results
+
+## Screenshots
+
+### Light Theme
+![Light Theme](https://github.com/dnGrep/dnGrep/wiki/Images/grep-main.png)
 
 ### Dark Theme
-
-  ![](https://github.com/dnGrep/dnGrep/wiki/Images/dark-theme.png)
+![Dark Theme](https://github.com/dnGrep/dnGrep/wiki/Images/dark-theme.png)
