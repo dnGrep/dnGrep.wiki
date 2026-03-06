@@ -7,6 +7,7 @@
   * [[Search Performance|Search-Performance]]
   * [[Configure Everything|Everything-Configuration]]
   * [[File Filters|File-Filters]]
+  * [[Syntax Highlighting|Syntax-Highlighting]]
   * [[Scripts|Scripting-Commands]]
   * [[Boolean operators|Boolean-operators]]
   * [[Custom Actions|Custom-Actions]]
