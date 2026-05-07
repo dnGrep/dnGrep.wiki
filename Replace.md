@@ -1,59 +1,76 @@
-## Performing replace
-To perform replace a search has to be performed first. \
-Once the search is complete and the new text is entered in the "Replace with" field, the "Replace" button will become enabled. \
-For regular expression replacement refer to [[Regular Expressions|Regular-Expressions]] section. \
-For XPath replacement refer to [[XPath]] section. \
-dnGrep does not replace in binary file formats such as Word, Excel, PowerPoint, PDF, ebooks, files in archives, images, audio files, or executable files.
+## Performing a Replace
 
-There are three options for doing replace:
-- The full Replace dialog which can preview the change for each match found in the search and allows accept or reject of each change. 
-- A Replace dialog showing only the files and allows accept or reject of all changes in each file. This will be faster as it does not load each file for preview.
-- Replace from the main window, which will replace all matches in the selected files in the results tree.
+A search must be completed before a replace can be performed. Once the search is complete, enter the replacement text in the **Replace with** field — the **Replace** button will then become enabled.
 
-The Replace button will remember your previous choice, but to change the selected option, click the drop-down arrow on the Replace button. To choose between the first options using the Replace dialog, open the Options dialog and in the Layout section, Replace window layout, choose between 'files and individual matches' and "files only".
+- For regular expression replacements, see the [[Regular Expressions|Regular-Expressions]] section.
+- For XPath replacements, see the [[XPath]] section.
+
+> **Note:** dnGrep does not support replacing in binary file formats such as Word, Excel, PowerPoint, PDF, e-books, files inside archives, images, audio files, or executable files.
+
+### Replace modes
+
+Three replace modes are available. Click the drop-down arrow on the **Replace** button to choose one. The button remembers your last selection.
+
+- **Full Replace dialog** — Opens a dialog showing a file preview for each match, letting you accept or reject each change individually.
+- **Files-only Replace dialog** — Opens a dialog listing files only, letting you accept or reject all changes in each file at once. This is faster because it does not load a file preview.
+- **Replace from the main window** — Replaces all matches in the files selected in the results tree, with no dialog.
+
+To switch between the first two dialog modes, open the Options dialog, go to the **Layout** section, and under **Replace window layout** choose either *files and individual matches* or *files only*.
 
 ### Previewing changes
 
-The Replace dialog has two ways to preview changes. If you are using the full dialog showing the file preview, enable or disable previewing changes using the checkbox just below the preview pane.  In both full Replace dialog and the files only dialog, you can also click the "Open file compare" button to open the preview in an external comparison application, if you have one configured in the Options dialog.
+The Replace dialog offers two ways to preview changes:
+
+- In the full dialog, enable or disable the inline preview using the checkbox just below the preview pane.
+- In both dialog modes, click the **Open file compare** button to open the diff in an external comparison application, if one is configured in the Options dialog.
 
 ### Special characters
-Special characters can be inserted while doing the replace: \
-  `\\t` - tab \
-  `\\r` - return \
-  `\\n` - newline \
-  `\\0` - null \
-  `\\a` - bell \
-  `\\b` - backspace \
-  `\\f` - form feed \
-  `\\v` - vertical tab
 
+The following escape sequences can be used in the **Replace with** field to insert special characters:
+
+| Sequence | Character     |
+|----------|---------------|
+| `\\t`    | Tab           |
+| `\\r`    | Carriage return |
+| `\\n`    | Newline       |
+| `\\0`    | Null          |
+| `\\a`    | Bell          |
+| `\\b`    | Backspace     |
+| `\\f`    | Form feed     |
+| `\\v`    | Vertical tab  |
 
 ### GUIDs
-dnGrep can insert GUIDs while doing the replace: \
-`$(guid)` - inserts a different lowercase GUID in the place of each match \
-`$(GUID)` - inserts a different uppercase GUID in the place of each match \
-`$(guidx)` - uses the match string value as a key to insert a unique GUID for each different original value, or the same new GUID where the original was repeated
 
-For example, if you need to change the GUIDs in a file with several GUIDs, some repeated and some unique, use a regular expression like \
-`[a-fA-F0-9]{8}[-]?([a-fA-F0-9]{4}[-]?){3}[a-fA-F0-9]{12}` \
-and use `$(guidx)` as the replacement pattern. All the GUIDs will be replaced, and each repeated original GUID will get the same new value.
-&nbsp;
+dnGrep can generate and insert GUIDs as part of a replace operation using the following tokens:
 
-&nbsp;
+- **`$(guid)`** — Inserts a unique lowercase GUID at each match.
+- **`$(GUID)`** — Inserts a unique uppercase GUID at each match.
+- **`$(guidx)`** — Uses the matched text as a key: each distinct original value gets one new GUID, and repeated occurrences of the same original value receive the same new GUID.
+
+**Example:** To replace all GUIDs in a file — including repeated ones — while preserving uniqueness relationships, use the regular expression:
+
+```
+[a-fA-F0-9]{8}[-]?([a-fA-F0-9]{4}[-]?){3}[a-fA-F0-9]{12}
+```
+
+with `$(guidx)` as the replacement. Every GUID will be replaced, and any original GUID that appeared more than once will consistently map to the same new value.
+
+## The Replace Dialog
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/replace-window.png)
 
-Clicking the "Replace" button will bring up the replace window. \
-In this window you will be able to choose which matches to replace, or replace all.
-  * Replace in files - to replace all matches in all files, and run the replace
-  * Replace in file - to mark all matches in the current file for replacement
-  * Replace - to mark the underlined match in the current file for replacement
+Clicking **Replace** opens the Replace dialog, where you can review matches and decide which ones to apply.
 
-Use the "Next"/"Previous" buttons to move through matches in the current file, or move to another file.
+The following actions are available:
 
-Use the "Undo" buttons to modify your selections before the replace starts.
+- **Replace in files** — Marks all matches in all files for replacement and runs the replace immediately.
+- **Replace in file** — Marks all matches in the current file for replacement.
+- **Replace** — Marks only the currently highlighted match for replacement.
 
-Click the "OK" button to close the window and begin replacing the marked matches.
+Use the **Next** and **Previous** buttons to move between matches within the current file, or to navigate to another file.
 
+Use the **Undo** buttons to change your selections before the replace is applied.
 
-After the replace the results of the replace can be rolled back using "[[Undo]]" button.
+Click **OK** to close the dialog and begin replacing all marked matches.
+
+After the replace is complete, all changes can be rolled back using the **[[Undo]]** button.

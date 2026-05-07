@@ -1,34 +1,48 @@
-This page describes a few things you can do to optimize the performance of your searches in dnGrep.
+This page describes techniques you can use to optimize search performance in dnGrep.
 
-dnGrep does not create indexes of files or indexes of file contents, but you can use Everything to index files (see more below).
+dnGrep does not build indexes of files or file contents, but you can use Everything to index files — see [Using Everything](#using-everything) below.
 
-Here is an example of searching the dnGrep source code. On a development machine, the source code is in a git repository which also contains intermediate build files and the build output - a total of about 15,500 files.  But you really only want to search the 513 *.cs source code files.  Use filters to both limit which files are searched and importantly, which directories are searched to avoid walking through many directories that you know will not contain the files you want.  As shown in the screen shot, dnGrep found 513 files to search, and searched all 513 files in less than 2 seconds! 
+## Use File Filters to Reduce Scope
+
+The single most important thing you can do is use file filters to reduce the number of files dnGrep has to search.
+
+Here is a practical example. When searching the dnGrep source code on a development machine, the git repository contains intermediate build files and build output — about 15,500 files in total. But only 513 `*.cs` source files are actually relevant. By filtering on file type and excluding directories such as `.git`, `bin`, and `obj`, dnGrep finds and searches all 513 files in under 2 seconds.
 
 <img src="https://github.com/dnGrep/dnGrep/wiki/Images/search-filters.png" width="900"/>
-<p>
 
-The most important thing is to use the file filters to reduce the number of files searched.  Don't search for all files, limit them by file type.  If you must search for all files, try excluding by file type (Patterns to exclude).  As you see in the example, you can also exclude directories (the sample excludes the .git, bin, and obj directories, and this can really help. There are other ways to apply [exclusion filters](https://github.com/dnGrep/dnGrep/wiki/File-Filters).
+Practical tips for filtering:
 
-You can also limit the scope of the search by entering multiple folders in the "Folders" input (separate multiple paths with a comma or semicolon).  So rather than starting from a higher directory, you can search multiple lower directories while avoiding other directories.  See the [Wiki](https://github.com/dnGrep/dnGrep/wiki/Search-Window) pages for more information on this.
+- **Filter by file type** using **Patterns to match** rather than searching all files.
+- If you must search all file types, use **Patterns to exclude** to exclude known-unwanted types.
+- **Exclude directories** explicitly (as in the example above) to avoid walking directory trees you know won't contain relevant files. See [File Filters](https://github.com/dnGrep/dnGrep/wiki/File-Filters) for all available exclusion options.
+- **Search multiple specific folders** by entering them in the **Folders** field, separated by a comma or semicolon. This lets you target several subdirectories directly rather than starting from a higher-level directory that contains many irrelevant paths. See the [[Search Window|Search-Window]] page for details.
+- Avoid starting searches from a drive root or a very broad directory — for example, searching for all `*.txt` files on `C:\`. For wide searches like this, use [Everything](https://www.voidtools.com/). Everything indexes your files, and dnGrep can query that index to locate files across many directories almost instantly. The benefit is most pronounced in wide, drive-level searches; for more targeted directory trees, dnGrep alone is nearly as fast.
 
-Avoid searching from the root of the drive or other deep directories - like trying to find all *.txt files on the c:\ drive.  If you need to do searches like this, use [Everything](https://www.voidtools.com/).  Everything indexes files and dnGrep can use the Everything index to instantly find files across many directories. You will see the most benefit using Everything in these wide searches; when searching a more limited directory tree, dnGrep is nearly as fast.
+## Using Everything
 
-Install Everything (the latest version 1.4) and click the Everything radio button to change the search type. You will need to use the [Everything Search syntax](https://www.voidtools.com/support/everything/searching/) in dnGrep. Everything version 1.5 can also create [indexes of files](https://www.voidtools.com/forum/viewtopic.php?f=12&t=9793), but that is not available in dnGrep. 
- 
-Check "Search parallel" to process multiple files on different threads. Windows will use as many threads as it can and still leave some free for other processes. If you find this causes your computer to slow, you can limit the number of parallel processes in the dnGrep Options dialog (you can throttle it down but cannot ask for more).
+To use Everything, install version 1.4 (the latest stable release) and select the **Everything** radio button in dnGrep to change the search type. Note that you will need to use [Everything search syntax](https://www.voidtools.com/support/everything/searching/) in the search field. Everything version 1.5 can also create [file content indexes](https://www.voidtools.com/forum/viewtopic.php?f=12&t=9793), but that feature is not currently supported in dnGrep.
 
-Some filters are less efficient than others. Most filters can get file data without opening the files, but there are a few that read part of the file to get filter information.
+## Parallel Search
 
-Unchecking the "Include binary files" makes the dnGrep open every file to test if it is binary.  If you filter for specific file types in the "Patterns to match" input, you don't need to exclude binary files, since you already know if they are binary.
+Enable **Search parallel** to process multiple files on separate threads simultaneously. Windows will use as many threads as possible while keeping some free for other processes. If parallel searching causes your machine to slow down, you can reduce the number of threads in the Options dialog — though you cannot increase beyond the system default.
 
-The Encoding "Auto detection" also has to read part the file to run the detection code. If you know the file encoding, you can save a small amount of time by selecting the encoding yourself.  But it's easy to get wrong and often there will be a mix of encodings across files, so it is recommended to leave this set to Auto detection.
+## Filter Efficiency
 
-"Use .gitignore" can be useful to exclude files, but it is slower than using directory exclusions like in the example above.  It takes time to find the .gitignore file and to generate a file and directory exclusion list from it.  It works best when searching from the root of a git repository but can be slow when searching multiple git repositories.
+Most filters retrieve file metadata without opening the files themselves, but a few must read part of the file to evaluate the filter condition:
 
-"Skip remote cloud storage files" can be incredibly slow if unchecked and searching a cloud drive like One Drive. One Drive removes the local file for many files, leaving only a placeholder to make it look like file is there. Searching these requires downloading the file to local disk.
+- **Include binary files** (unchecked) — When this option is disabled, dnGrep opens every file to test whether it is binary. If you are already filtering by specific file types in **Patterns to match**, you can leave this enabled — you already know whether those types are binary.
+- **Encoding: Auto detection** — Reads part of each file to detect the encoding. If you know the encoding of the files you are searching, selecting it explicitly saves a small amount of time per file. However, it is easy to get wrong when files use mixed encodings, so leaving this set to **Auto detection** is recommended in most cases.
+- **Use .gitignore** — Useful for excluding files, but slower than explicit directory exclusions. dnGrep must locate the `.gitignore` file and build an exclusion list from it. This works best when searching from the root of a single git repository, and can be slow when searching across multiple repositories.
+- **Skip remote cloud storage files** — If left unchecked when searching a cloud-backed drive such as OneDrive, performance can be severely impacted. OneDrive replaces many local files with placeholders; searching them forces each file to be downloaded from the cloud before it can be read.
 
-If you are searching in Archives, avoid searching [solid](https://en.wikipedia.org/wiki/Solid_compression) archives (some .7z and .rar archives can be created solid).  It is very slow to extract files from solid archives.  You will be better off extracting all the files to a directory and searching the extracted files, or re-archiving them to a non-solid archive.
+## Archives
 
-If you are searching documents like PDF, Word, Excel, and Open Document, these searches are slowed by having to extract text from the document before dnGrep searches the plain text.  Enable the [plugin cache](https://github.com/dnGrep/dnGrep/wiki/Plugin-Cache) to avoid extracting text from the documents on every search.
+When searching inside archives, avoid [solid](https://en.wikipedia.org/wiki/Solid_compression) archives (some `.7z` and `.rar` archives are created solid). Extracting files from a solid archive is very slow. If you need to search a solid archive repeatedly, it is worth extracting all its files to a folder and searching those directly, or re-archiving in a non-solid format.
 
-If you are interested in only finding files that contain the search pattern, and not finding all the matches in each file, then unchecking the "global" flag below the search pattern can significantly speed up searches, especially in large files.  Just don't forget to check it again.
+## Document Plugins (PDF, Word, Excel, etc.)
+
+Searches across document formats such as PDF, Word, Excel, and OpenDocument are slower because dnGrep must extract plain text from each document before searching it. Enable the [[Plugin Cache|Plugin-Cache]] to avoid re-extracting text on every search.
+
+## Global Flag
+
+If you only need to know which files contain a match — rather than finding every match within each file — uncheck the **Global** flag below the search pattern. This tells dnGrep to stop searching each file after the first match is found, which can significantly speed up searches, especially in large files.
