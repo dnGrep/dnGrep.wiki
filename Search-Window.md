@@ -1,133 +1,147 @@
 The Search window is the main application window.
 
-The menu at the top of the window includes "[[Undo]]" button (enabled after replacing is performed), "[[Settings]]" menu, "[[Scripts|Scripting-commands]]" menu, "[[Bookmarks]]" button, and "[[About|About-menu]]" menu.
+The toolbar at the top of the window provides access to: the **[[Undo]]** button (enabled after a replace operation), the **[[Settings]]** menu, the **[[Scripts|Scripting-commands]]** menu, the **[[Bookmarks]]** button, and the **[[About|About-menu]]** menu.
 
 <img src="https://github.com/dnGrep/dnGrep/wiki/Images/top-menu.png" width="600"/>
 
-## Where to search
+## Where to Search
 
-"Search in" section specifies the folder, file, or multiple folders/files that will be searched. \
-Use browse ("…") button to select a folder or files or type the path in the text field.
-
-***Tip***: To search multiple folders or files, separate the paths with a comma or semicolon. 
+The **Search in** section specifies the folder or file(s) to search. Click the browse (`…`) button to select a folder or files, or type the path directly into the text field.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-in-panel.png)
 
-***Tip***: Drag and drop a folder from Windows Explorer onto the dnGrep window to set the search location.
+> **Tips:**
+> - To search multiple folders or files at once, separate the paths with a comma or semicolon.
+> - Drag and drop a folder from Windows Explorer onto the dnGrep window to set the search location. Hold **Ctrl** while dropping to add it to the existing search location rather than replacing it.
+> - If the **Folder** field is empty and a directory path is on the clipboard, clicking the browse (`…`) button will automatically populate the field with that path.
+> - You can use Windows wildcards (`*` and `?`) in the **Folder** field to filter subfolders or files (in the last path segment only). For example, `c:\results\log*` will search only subfolders whose names start with "log".
 
-***Tip***: Hold the Ctrl key down when dropping a folder to add it to the search location.
+### File and Folder Name Filters
 
-***Tip***:  When "Folder" field is empty and directory path is in the clipboard, directory in the clipboard would be selected when browse ("…") button is clicked.
+If the **Patterns to match** field is empty, all files are included in the search. Enter a filter pattern to restrict the search to specific file types. Multiple patterns can be separated by a semicolon or comma — for example: `*.txt;*.xml;*.html`
 
-***Tip***:  You can use Windows wildcards (* and ?) in the "Folder" field to filter sub-folders or files (in the last path segment only).  For example, c:\results\log* will search only sub-folders with a name starting with "log".
+If the **Patterns to exclude** field is not empty, any files or folders matching that pattern are excluded from the search.
 
-### File and folder name filters
-When "Patterns to match" pattern is empty all files are included in search. \
-Use a filter pattern to select one or more file types to search.  \
-Multiple patterns can be provided, separated by semicolon or comma: `*.txt;*.xml;*.html` \
-When "Patterns to exclude" is not empty, files or folders matching this pattern are excluded.
+Patterns can be written as either Windows-style wildcards or [[regular expressions|Regular-Expressions]] (for example, `te[a-z]t-fil?.*`). Use the selector in the file filters panel to switch between the two modes.
 
-The pattern can be provided as either a Windows-style wildcard pattern or [[regular expression|Regular-Expressions]] (e.g. `te[a-z]t-fil?.*`).  \
-Switch between wildcard patterns and regular expression pattern using the selector in the file filters panel. \
-[[shebang|http://en.wikipedia.org/wiki/Shebang_(Unix)]] style filter can be provided when searching Unix scripts (e.g. `#!python;#!sh`)
+A [[shebang|http://en.wikipedia.org/wiki/Shebang_(Unix)]] style filter can also be used when searching Unix scripts — for example: `#!python;#!sh`
 
-*Note*: When a file (not a folder) is selected for search in the "Folder" field, the "Patterns to match" field will be ignored.
+> **Note:** When a file (rather than a folder) is specified in the **Folder** field, the **Patterns to match** field is ignored.
 
-"Search in archives" - select to search inside archive files (ZIP, RAR, 7z, and more).
+**Search in archives** — Enable this option to search inside archive files (ZIP, RAR, 7z, and more).
 
-## Filter files
+## File Filters
 
-Click the "More…" button to show more file filters, in addition to the path and file extension filters.
+Click the **More…** button to reveal additional file filters beyond the path and extension filters.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/file-filter.png)
 
-Filter panel contains file-based filters including:
-  * File size - limits files including in search by file size
-  * Include subfolders - when selected files in subfolders are included in search
-  * Max Depth - the maximum depth of folders to search
-  * Include hidden folders - when selected files in hidden subfolders are included in search
-  * Include binary files - when selected binary files are included in the search
-  * Follow symbolic links - when selected, the file search will follow the links to additional directories
-  * Date and time range - by file creation time or last modified time
-  * Patten type - Regular expression, Wildcard, or Everything (shown if [[Everything|https://www.voidtools.com/]] is installed) applies to the "Patterns to match" and "Patterns to exclude" fields.
-  * Filter - select a [[filter file|File-Filters]] to exclude files by pattern 
-  * Use .gitignore (shown if [[git|https://git-scm.com/]] is installed) - excludes files and folders as specified in .gitignore
-  * Skip remote cloud storage files - to skip One Drive and similar storage.
-  * Search parallel - enables or disables multi-threaded searches.
-  * Encoding - can be used to specify file encoding; default value is "Auto detection"
+The expanded filter panel includes the following options:
 
-## What to search for
+- **File size** — Restricts the search to files within a specified size range.
+- **Include subfolders** — When enabled, files in subfolders are included in the search.
+- **Max Depth** — Sets the maximum folder depth to search.
+- **Include hidden folders** — When enabled, files in hidden subfolders are included.
+- **Include binary files** — When enabled, binary files are included in the search.
+- **Follow symbolic links** — When enabled, the search follows symbolic links to additional directories.
+- **Date and time range** — Filters files by creation time or last-modified time.
+- **Pattern type** — Sets whether the **Patterns to match** and **Patterns to exclude** fields use Regular expression, Wildcard, or Everything (the last option is shown only if [[Everything|https://www.voidtools.com/]] is installed).
+- **Filter** — Select a [[filter file|File-Filters]] to exclude files by pattern.
+- **Use .gitignore** (shown only if [[git|https://git-scm.com/]] is installed) — Excludes files and folders as specified in `.gitignore`.
+- **Skip remote cloud storage files** — Skips OneDrive and similar cloud-backed files.
+- **Search parallel** — Enables or disables multi-threaded searching.
+- **Encoding** — Specifies the file encoding to use. Defaults to "Auto detection".
+
+## What to Search For
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-panel.png)
 
-Search panel contains primary search criteria including search type:
-  * [[Regular expression|Regular-Expressions]] search
-  * [[XPath]] search (XML files only)
-  * Text - Plain text search
-  * [[Phonetic]] - approximate text search
-  * [[Byte|Byte-Search-and-Binary-Files]] - search for byte sequences
+The search panel is where you enter your search criteria and configure search behaviour.
 
-"Bookmarks" buttons are used to create a new bookmark or associate the current search folder with a bookmark (see [[Bookmarks]] section for more details) 
-  
-"Search for" - enter text, regular expressions, or XPath queries
+### Search type
 
-"Replace with" - enter the text to use in the replace operation
+Choose one of the following search modes:
 
-Search panel contains options to modify the search:
-  * Global - when true/checked will return all matches in each file and when false/unchecked will return just the first match in each file. This option works for both Regular Expressions and Plain Text searches.
-  * Case sensitive options enables to select whether case sensitive matching should be used when searching in plain text as well as regex mode. 
-  * Whole word option will limit matches to whole words.
-  * Multiline option allows to match multiple lines in the search pattern. When enabled with regex mode, Multiline option will be used in [[regular expressions|Regular-Expressions]] engine.
-  * Match dot as newline option is the "Singleline" option in .net regular expressions. When set, a dot (.) will match any character including new line.
-  * [[Boolean operators|Boolean-operators]] option will combine multiple search patterns for Regex and Text searches. 
-  * [[Capture group search|Capture-Group-Search]] option allows using part of the file name in the search pattern.
+- **[[Regular expression|Regular-Expressions]]** — Match files using a regex pattern.
+- **[[XPath]]** — Match XML files using an XPath expression.
+- **Text** — Plain text search.
+- **[[Phonetic]]** — Approximate (sounds-like) text search.
+- **[[Byte|Byte-Search-and-Binary-Files]]** — Search for specific byte sequences.
 
-***Tip***:  if you leave the "Search for" field empty, dnGrep will find and list all the files that match the file filter criteria. \
-There is an [[option|Result-Panel-Customization]] to enable/disable this feature.
+### Search and replace fields
 
-### Search for multiple patterns/text:
+- **Search for** — Enter the text, regular expression, or XPath query to search for.
+- **Replace with** — Enter the replacement text for use in a replace operation.
+- **Bookmarks** — Use the Bookmarks buttons to save the current search as a bookmark or associate the current search folder with an existing bookmark. See the [[Bookmarks]] section for details.
 
-You can use [[Boolean operators|Boolean-operators]]. Do you have many search terms? You can use file as search input to search for many patterns and generate one result set. This works with regular expressions or text search. In the 'Search for' field enter the full path to a local input file with the `file://` URL prefix like this:
+> **Tip:** If you leave the **Search for** field empty, dnGrep will list all files matching the active file filter criteria. This behaviour can be toggled in [[options|Result-Panel-Customization]].
+
+### Search options
+
+- **Global** — When enabled, returns all matches in each file. When disabled, returns only the first match per file. Applies to both Regular Expression and Plain Text searches.
+- **Case sensitive** — Controls whether matching is case-sensitive for plain text and regex searches.
+- **Whole word** — Restricts matches to whole words only.
+- **Multiline** — Allows the search pattern to span multiple lines. In regex mode, this enables the multiline flag in the [[regular expressions|Regular-Expressions]] engine.
+- **Match dot as newline** — The "Singleline" option in .NET regular expressions. When set, a dot (`.`) matches any character including newlines.
+- **[[Boolean operators|Boolean-operators]]** — Combines multiple search patterns for Regex and Text searches.
+- **[[Capture group search|Capture-Group-Search]]** — Allows part of the filename to be used in the search pattern.
+
+### Searching with multiple patterns
+
+You can supply multiple patterns using [[Boolean operators|Boolean-operators]], or — for a large number of patterns — provide them in an input file. This works with both regular expression and plain text searches.
+
+In the **Search for** field, enter the full path to a plain text file prefixed with `file://`, for example:
+
 ```
 file://C:\testFiles\issue1142\searchfor.txt
 ```
-The input file is a plain text file. Put each search pattern or search text on a separate line in the file. Empty lines will be skipped, but no comments or other text are allowed. dnGrep will search each file with all of the search patterns and combine the matches found in the results. 
+
+Place each search pattern on its own line in the file. Empty lines are skipped. Comments and other non-pattern text are not supported. dnGrep will apply every pattern in the file and combine all matches into a single result set.
 
 ## Search Results
 
-The "Search" button starts search process. Search can be paused or stopped at any time by clicking on "Pause" or "Cancel" buttons. 
+Click **Search** to begin. Use the **Pause** and **Cancel** buttons to pause or stop the search at any time.
 
-Once a search has been run, a "Search in results" check box becomes available to limit the next search to just the current result files. \
-The "Replace" button starts the replace process (see [[Search/Replace|Search-and-Replace]] section for more details). \
-The "Undo" menu item can be used once replace is complete to rollback any changes (see [[Undo]] section for more details).
+After a search completes:
 
-The results are shown in a tree - expand the file node to see the results. \
-The results contain lines with matches and a configurable number of context lines shown in gray text. \
-The line numbers are shown on the left, and breaks in the line numbering are separated with a horizontal line.  
+- A **Search in results** checkbox becomes available to restrict the next search to only the files in the current results.
+- The **Replace** button starts a replace operation — see the [[Search/Replace|Search-and-Replace]] section for details.
+- The **Undo** menu item rolls back a completed replace — see the [[Undo]] section for details.
 
-The __F3__ and __Shift+F3__ keys will move to the next match and first match in the next file in the results.  The __F4__ and __Shift+F4__ keys move to the previous match and the last match in the previous file in the results.
+Results are displayed in a tree. Expand a file node to see its matching lines. Matched lines are shown with a configurable number of surrounding context lines in grey text. Line numbers appear on the left; gaps in the line sequence are indicated by a horizontal divider.
 
-If the "Preview file" option is enabled, selecting a file or line from a file will open the file in the [[Preview Window|Preview-Window]].
+If the **Preview file** option is enabled, selecting a file or a matched line opens it in the [[Preview Window|Preview-Window]].
+
+**Keyboard navigation:**
+- **F3** / **Shift+F3** — Move to the next match / first match in the next file.
+- **F4** / **Shift+F4** — Move to the previous match / last match in the previous file.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-results.png)
 
-Once a search is complete, sort the results using the "Sort" button. \
-The split "Sort" button provides several options for sorting the results.
+### Sorting results
+
+Use the split **Sort** button to sort results. It provides several sorting options.
 
 <img src="https://github.com/dnGrep/dnGrep/wiki/Images/sort-results.png" width="440">
 
-The "More" button contains a number of additional actions including "Copy files", "Move files", "Delete files", "File names to clipboard", and "Save results"  (see [[Custom Actions section|Custom-Actions]] for more details).
+### Additional actions
+
+The **More** button provides additional file operations: **Copy files**, **Move files**, **Delete files**, **File names to clipboard**, and **Save results**. See the [[Custom Actions|Custom-Actions]] section for details.
 
 <img src="https://github.com/dnGrep/dnGrep/wiki/Images/other-actions.png" width="560"/>
 
-Below the results panel there is an expandable panel to customize the results. \
-Click the expander button to hide or show the panel.  Options include:
-  * Highlight matches - enable or disable highlighting the match text background.
-  * Highlight groups - if a regular expression contains capture groups, This option will be highlight the groups.
-  * Show context lines - enable or disable showing extra lines before and after the matched line. dnGrep will always cache the lines before and lines after, and you can toggle the context lines on and off using the Show context lines checkbox. If you never want to see context lines and do not want the overhead of caching them, set the lines before and lines after to zero. 
-  * Zoom - adjust the text size in the results panel.
+### Results display options
 
-The status bar at the bottom of the window indicates search/replace progress as well as the number of files matched and the time it took to perform the search/replace. IF there were problems reading files (permissions, locks, or errors) while searching the files the exclamation icon is shown.
+An expandable panel below the results tree lets you customise how results are displayed. Click the expander button to show or hide it. The available options are:
+
+- **Highlight matches** — Enables or disables background highlighting of matched text.
+- **Highlight groups** — When a regular expression contains capture groups, this option highlights each group distinctly.
+- **Show context lines** — Enables or disables the display of extra lines before and after each matched line. dnGrep always caches context lines, so you can toggle this on and off freely. If you never want context lines and want to avoid the caching overhead, set both "lines before" and "lines after" to zero.
+- **Zoom** — Adjusts the text size in the results panel.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/results-tree-options.png)
+
+### Status bar
+
+The status bar at the bottom of the window shows search/replace progress, the number of matching files, and the time taken. If any files could not be read (due to permission errors, locks, or other issues), an exclamation icon is displayed.
 
