@@ -1,23 +1,16 @@
-﻿The "Search in archives" option uses the 7-Zip engine to search inside many compressed formats (for example: `7z`, `zip`, `jar`, `rar`). dnGrep searches the file hierarchy inside archives and will also search archives nested inside other archives (recursive search).
+﻿The "Search in archives" option utilizes the 7zip engine to search inside 7z, zip, jar, rar and many other archive file types. dnGrep will search the file hierarchy within archives and will also recursively search archives within archives. 
 
-How files are handled
-- When showing files in the Search Results panel, dnGrep extracts files into memory (not to disk).
-- To display a file in the Preview window, dnGrep extracts the file to a temporary folder on disk.
+When searching and showing files in search results panel, dnGrep extracts files to memory, not to disk. However, to preview a file in the Preview window, the file is extracted to a temporary folder.
 
-Performance notes
-- Solid-compressed archives (for example, some 7z and RAR archives) can be much slower to search — often orders of magnitude slower. If you create archives that you plan to search frequently, disable the solid option or use a non-solid compression format. For a large solid archive with many files, it may be worth extracting and recompressing it in a non-solid format for faster repeated searches.
-- When searching large or solid archives, use a file type filter and keep `Include binary files` enabled. If you disable `Include binary files`, dnGrep must extract each file in the archive into memory to determine whether it is binary, which can greatly increase work. A file filter reduces the number of files that must be extracted and checked.
+[Solid](https://en.wikipedia.org/wiki/Solid_compression) archives (7z and RAR) are much slower to search - maybe 1000x slower. If you are making archives to search, turn off the solid option in 7z and RAR, or use another compression type.  If you have a large solid archive with many files, and will be searching it multiple times, it is probably worth the time to expand the archive and recompress it in a non-solid format.
 
-Limitations and behavior
-- The `Include subfolders` and `Max depth` filters do not apply inside archives — dnGrep searches the entire archive.
-- dnGrep treats archives as read-only and does not support modifying files inside archives.
+Generally, it is better to use a file type filter and keep the `Include binary files` option <u>enabled</u> in large or solid archives.  To exclude binary files, dnGrep must extract every file in the archive to memory to check if it is binary or not. Using a file filter limits the number of files extracted, skipping binary file types.
 
-Searching for archive files themselves
-dnGrep normally treats archives like folders, not standalone files. To find archive files as files (for example, to list all `.zip` files on disk):
-1. In the Options dialog, remove the file extension (for example, `zip`) from the list of archive file types.
-2. Add the extension (for example, `*.zip`) to the file filter.
-3. Clear the search text (so you search by file rather than file contents).
+Note: the `Include subfolders` and `Max depth` filters are not used in archives, the whole archive is searched.
 
-See the [[Options|Archive-and-Plugin-Options]] page for details on configuring archive file types.
+dnGrep treats archives are read-only and does not allow doing updates to files in archives.
+
+
+See the [[Options|Archive-and-Plugin-Options]] section for details on how to configure the archive file types.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-in-panel.png)
