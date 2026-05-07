@@ -1,81 +1,76 @@
-﻿## Specifying file criteria
-First the directory needs to be selected in the "Search in" field by clicking browse `…` button, drag and drop a folder onto the dnGrep window, or [[start from Windows File Explorer|Start-from-Windows-File-Explorer]]. 
+﻿## Specifying File Criteria
 
-You can set multiple start folders by separating them with a comma or semicolon: `C:\repos\dnGrep;C:\repos\AvalonEdit`
+First, select the directory to search by clicking the browse (`…`) button in the **Search in** field, dragging and dropping a folder onto the dnGrep window, or [[starting from Windows File Explorer|Start-from-Windows-File-Explorer]].
+
+To search multiple folders at once, separate the paths with a comma or semicolon:
+`C:\repos\dnGrep;C:\repos\AvalonEdit`
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-in-panel.png)
 
-<br/>
-Next file filters need to be set.
-<br/>
-<br/>
+Next, set the file filters. The filter panel is accessed by clicking the expander button below the **Folder** path field.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/file-filter.png)
 
+The filter panel contains the following file-based filters:
 
-Filter panel is accessed by clicking on expander button below the "Folder" path. It contains file-based filters including:
-  * Filesize - limits files including in search by file size
-  * Subfolders - when selected files in subfolders are included in search
-  * Max Depth - the maximum depth of folders to search
-  * Hidden folders - when selected files in hidden subfolders are included in search
-  * Binary files - when selected binary files are included in the search
-  * Symbolic links - if the file search should follow symbolic links
-  * Date and time range - by file creation time or last modified time
-  * Patten type - Regular expression, Wildcard pattern, or Everything (shown if [[Everything|https://www.voidtools.com/]] is installed) applies to the "Patterns to match" and "Patterns to exclude" fields.
-  * File filter section - to choose a [[filter file|File-Filters]] to exclude files by path or pattern
-  * Use .gitignore (shown if [[Git|https://git-scm.com/]] is installed) - excludes files and folders as specified in .gitignore
-  * Skip remote cloud storage files - to skip One Drive and similar storage.
-  * Search parallel - enables or disables multi-threaded searches.
-  * Encoding - can be used to specify file encoding; default value is "Auto detection"
+- **File size** — Restricts the search to files within a specified size range.
+- **Include subfolders** — When enabled, files in subfolders are included in the search.
+- **Max Depth** — Sets the maximum folder depth to search.
+- **Include hidden folders** — When enabled, files in hidden subfolders are included.
+- **Include binary files** — When enabled, binary files are included in the search.
+- **Follow symbolic links** — When enabled, the search follows symbolic links to additional directories.
+- **Date and time range** — Filters files by creation time or last-modified time.
+- **Pattern type** — Sets whether the **Patterns to match** and **Patterns to exclude** fields use Regular expression, Wildcard pattern, or Everything (the last option is shown only if [[Everything|https://www.voidtools.com/]] is installed).
+- **Filter** — Select a [[filter file|File-Filters]] to exclude files by path or pattern.
+- **Use .gitignore** (shown only if [[Git|https://git-scm.com/]] is installed) — Excludes files and folders as specified in `.gitignore`.
+- **Skip remote cloud storage files** — Skips OneDrive and similar cloud-backed files.
+- **Search parallel** — Enables or disables multi-threaded searching.
+- **Encoding** — Specifies the file encoding to use. Defaults to "Auto detection".
 
+> **Note:** If no search pattern is provided and **Allow searching for file name only** is enabled (see [[Options]]), dnGrep will search filenames only and will not search file contents.
 
-Note: If search pattern is not provided and "Allow searching for file name only" is enabled (see [[Options]]), the application will search for filenames only and will not search the file body.
+## Specifying Search Criteria
 
+Five search modes are available:
 
-## Specifying search criteria
-Once the file criteria are specified five search methods become available for file search: regular expression, XPath, plain text, phonetic and byte.  Each of these methods has its benefits and drawbacks:
-  * Plain text: plain text search is the fastest option however it does not provide the flexibility that regular expressions offer.
-  * [[Regular Expressions|Regular-Expressions]]: regular-expression search is not as fast as plain-text search, however it allows for the use of patterns and wild-cards
-  * [[XPath]]: XPath is an XML query language; it will not work with regular non-XML files
-  * [[Phonetic]]: phonetic search is an approximate search used when exact spelling of a search term is not known
-  * [[Byte|Byte-Search-and-Binary-Files]]: search for a sequence of bytes in binary or text files
+- **Text** — Plain text search. The fastest option, but without the flexibility of patterns.
+- **[[Regular Expressions|Regular-Expressions]]** — Pattern-based search using regex syntax. More flexible than plain text, though slightly slower.
+- **[[XPath]]** — An XML query language. Only works with valid XML files.
+- **[[Phonetic]]** — Approximate search useful when the exact spelling of a search term is unknown.
+- **[[Byte|Byte-Search-and-Binary-Files]]** — Search for a specific sequence of bytes in binary or text files.
 
+The following additional options modify search behavior for some search types:
 
-In additional to the five methods, additional options are available for some search types: global, case sensitive, multiline, and whole word.
-  * Global - when true returns all matches in each file, and when false returns only the first match in each file. Global is not implemented in the .NET regular expression language, so dnGrep has been modified to include it for both Regular Expression and Text searches (it is not used for XPath, Phonetic, or Byte searches). Unchecking Global will stop searching each file after the first match is found. This is useful if you are looking for a particular match with a regular expression. Setting Global to false can make searches much faster if you do not need all the matches. 
-  * Multiline option allows to match multiple lines in the search pattern. \
-When enabled with regular expression mode, Multiline option will be used in [[regular expressions|Regular-Expressions]] engine.
-  * Match dot as new line option is also available in regular expression mode. Also known as "Singleline", this option treats the whole file as a single string with no line breaks.
-  * [[Boolean operators|Boolean-operators]] allow searching for multiple patterns at the same time. 
-  * [[Capture group search|Capture-Group-Search]] allows using part of the file name in the search pattern.
+- **Global** — When enabled, returns all matches in each file. When disabled, dnGrep stops after the first match in each file, which can significantly speed up searches when you only need to know whether a file contains a match. This option applies to Regular Expression and Text searches; it is not used for XPath, Phonetic, or Byte searches. (Global search is not a feature of the .NET regular expression engine; dnGrep implements it separately.)
+- **Multiline** — Allows the search pattern to span multiple lines. In regex mode, this enables the multiline flag in the [[regular expressions|Regular-Expressions]] engine.
+- **Match dot as newline** — Also known as "Singleline", this regex option treats the entire file as a single string, so a dot (`.`) matches any character including newlines.
+- **[[Boolean operators|Boolean-operators]]** — Enables searching for multiple patterns simultaneously.
+- **[[Capture group search|Capture-Group-Search]]** — Allows part of the filename to be used within the search pattern.
 
+Enter your search pattern in the **Search for** field.
 
-Next, enter search pattern in the "Search for" field. 
+> **Tip:** Use the **Test Expression** button to test and refine regular expression patterns before running a full search.
 
+## Performing a Search
 
-*Hint*: Use the "Test Expression" button to test out regular-expression patterns.
-
-
-## Performing search
-Initial search is performed by clicking "Search" button. Clicking the Search button will perform a full search. The option drop-down will do a search stopping after the first match or pause after five matches. The number of matches to stop or pause is configurable in the Options dialog.
+Click the **Search** button to run a full search.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-button.png)
 
-Once the initial search is complete, the "Search in results" check box appears allowing to search within results. \
-In this mode, only files returned in the previous search will be used for searching.
+The drop-down arrow on the **Search** button provides additional modes: stop after the first match, or pause after a configurable number of matches. The pause threshold is set in the Options dialog.
+
+Once an initial search is complete, a **Search in results** checkbox appears. Enabling it restricts the next search to only the files returned by the previous search.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-in-results.png)
 
-
 ## Working with Search Results
 
-The __F3__ and __Shift+F3__ keys will move to the next match and first match in the next file in the results.  The __F4__ and __Shift+F4__ keys move to the previous match and the last match in the previous file in the results.
+All matched strings are highlighted in the results tree. Use the **Show context lines** option below the results panel, or in [[Options]], to display a configurable number of lines above and below each matched line for context.
 
-Sort the results using the "Sort" button and choosing sort options in the drop-down part of the split button.
+**Keyboard navigation:**
+- **F3** / **Shift+F3** — Move to the next match / first match in the next file.
+- **F4** / **Shift+F4** — Move to the previous match / last match in the previous file.
 
-Search result tree will show all matched strings highlighted. \
-Use "Show results in context" property below the results panel or in [[Options]] to show several lines above and below the matched line for context. 
+Use the **Sort** button to sort results, selecting from the options in the drop-down portion of the split button.
 
-
-*Hint*: Result tree supports dragging file name and matched line directly into a text editor. \
-Dragging a filename onto a text editor would open the file and dragging matched line would copy the line.
+> **Tip:** The results tree supports drag and drop into a text editor. Dragging a filename opens the file in the editor; dragging a matched line copies that line into the editor.

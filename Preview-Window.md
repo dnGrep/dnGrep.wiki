@@ -1,21 +1,21 @@
-When the "Preview file" option is enabled on the main search panel, the file selected in the results panel will be opened in the preview window.  
+When the **Preview file** option is enabled on the main search panel, selecting a file in the results panel opens it in the Preview window. Changing the selected line in the results panel automatically scrolls the Preview window to that line.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-in-results.png)
 
+## Docking
 
-Changing the selected line in the results panel will scroll the preview window to the line.
+The Preview window can be docked to the side of the main window, or undocked to be positioned freely — including on a separate monitor. Use the arrow button to toggle between docked and undocked states.
 
-The preview window may be docked the side of the main window, or undocked to be positioned separately or on another monitor. \
-Use the arrow button to dock or undock the preview window. \
-The preview window may be docked to the right side or bottom of the main window. \
-It will reposition automatically based on the width and height of the main window. \
-A context menu on the preview window allows enable/disable automatic positioning, and manual selection of the dock location.
+When docked, the Preview window can be attached to the right side or the bottom of the main window, and it repositions automatically based on the main window's dimensions. Right-click the Preview window to open the context menu, which allows you to enable or disable automatic positioning and to manually select the dock location.
 
-The preview window uses syntax coloring. \
-If the automatic selection is not correct, choose a syntax from the list at the bottom of the window.
+## Syntax Highlighting
 
-***Tip***: You can search inside the preview window for other text - press Ctrl+F to open the Find box at the top of the preview window.
+The Preview window applies syntax coloring automatically. If the automatically detected syntax is incorrect, select the correct one from the list at the bottom of the window.
 
-The colored bars in the vertical scroll bar indicate lines with matches from the original search, and lines with matches from the local search.
+## Searching within the Preview window
+
+> **Tip:** To search for text within the Preview window, press **Ctrl+F** to open the Find box at the top of the window.
+
+Colored bars in the vertical scroll bar mark lines with matches: one color for matches from the original search, and another for matches from the local Find search.
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/preview-window.png)
