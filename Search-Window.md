@@ -56,7 +56,7 @@ The expanded filter panel includes the following options:
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/search-panel.png)
 
-The search panel is where you enter your search criteria and configure search behaviour.
+The search panel is where you enter your search criteria and configure search behavior.
 
 ### Search type
 
@@ -74,7 +74,7 @@ Choose one of the following search modes:
 - **Replace with** — Enter the replacement text for use in a replace operation.
 - **Bookmarks** — Use the Bookmarks buttons to save the current search as a bookmark or associate the current search folder with an existing bookmark. See the [[Bookmarks]] section for details.
 
-> **Tip:** If you leave the **Search for** field empty, dnGrep will list all files matching the active file filter criteria. This behaviour can be toggled in [[options|Result-Panel-Customization]].
+> **Tip:** If you leave the **Search for** field empty, dnGrep will list all files matching the active file filter criteria. This behavior can be toggled in [[options|Result-Panel-Customization]].
 
 ### Search options
 
@@ -105,10 +105,10 @@ Click **Search** to begin. Use the **Pause** and **Cancel** buttons to pause or 
 After a search completes:
 
 - A **Search in results** checkbox becomes available to restrict the next search to only the files in the current results.
-- The **Replace** button starts a replace operation — see the [[Search/Replace|Search-and-Replace]] section for details.
+- The **Replace** button starts a replace operation — see the [[Replace]] section for details.
 - The **Undo** menu item rolls back a completed replace — see the [[Undo]] section for details.
 
-Results are displayed in a tree. Expand a file node to see its matching lines. Matched lines are shown with a configurable number of surrounding context lines in grey text. Line numbers appear on the left; gaps in the line sequence are indicated by a horizontal divider.
+Results are displayed in a tree. Expand a file node to see its matching lines. Matched lines are shown with a configurable number of surrounding context lines in gray text. Line numbers appear on the left; gaps in the line sequence are indicated by a horizontal divider.
 
 If the **Preview file** option is enabled, selecting a file or a matched line opens it in the [[Preview Window|Preview-Window]].
 
@@ -132,7 +132,7 @@ The **More** button provides additional file operations: **Copy files**, **Move 
 
 ### Results display options
 
-An expandable panel below the results tree lets you customise how results are displayed. Click the expander button to show or hide it. The available options are:
+An expandable panel below the results tree lets you customize how results are displayed. Click the expander button to show or hide it. The available options are:
 
 - **Highlight matches** — Enables or disables background highlighting of matched text.
 - **Highlight groups** — When a regular expression contains capture groups, this option highlights each group distinctly.
