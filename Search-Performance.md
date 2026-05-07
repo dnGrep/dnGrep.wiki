@@ -20,7 +20,7 @@ Practical tips for filtering:
 
 ## Using Everything
 
-To use Everything, install version 1.4 (the latest stable release) and select the **Everything** radio button in dnGrep to change the search type. Note that you will need to use [Everything search syntax](https://www.voidtools.com/support/everything/searching/) in the search field. Everything version 1.5 can also create [file content indexes](https://www.voidtools.com/forum/viewtopic.php?f=12&t=9793), but that feature is not currently supported in dnGrep.
+To use Everything, install version 1.4 or 1.5a and select the **Everything** radio button in dnGrep to change the search type. Note that you will need to use [Everything search syntax](https://www.voidtools.com/support/everything/searching/) in the search field. Everything version 1.5 can also create [file content indexes](https://www.voidtools.com/forum/viewtopic.php?f=12&t=9793), but that feature is not currently supported in dnGrep.
 
 ## Parallel Search
 
