@@ -1,65 +1,95 @@
-The Archive and Plugin options modify the file associations and enable or disable plugins.
+The Archive and Plugin options control file type associations and allow you to enable or disable plugins.
 
-## Archive files
+## Archive Files
 
 <img src="https://github.com/dnGrep/dnGrep/wiki/Images/options-archive.png" width="800"/>
 
-The list of extensions are file types to be treated as archives, and dnGrep will search for individual files inside the archive.
+The extensions listed here are treated as archives — dnGrep will search inside them for individual files rather than treating them as standalone files.
 
-When matches are found in files inside archives, and you want to open the file, dnGrep will extract the file into a temporary folder, then show the file.
+When a match is found inside an archive and you open the file, dnGrep extracts it to a temporary folder and then displays it.
 
-However, for some archive types, you may want to open the archive itself in the associated application - for example, epub files can be open as a book in the associated e-book reader.
+For some archive types, you may prefer to open the archive itself in its associated application. For example, EPUB files can be opened as a book in an e-book reader rather than searched as an archive.
 
-## Plug-ins
+### Searching for archive files themselves
 
-In dnGrep, plug-ins are used to search binary document files.  These include Word, Excel, PowerPoint, and PDF files. dnGrep cannot search these files directly, so it runs some process to extract text from the document, and then search the text.  The tools for extracting text have some options to control how the text is extracted.
+By default, dnGrep treats archives like folders rather than files. To find archive files as files — for example, to list all `.zip` files on disk — follow these steps:
+
+1. In the Options dialog, remove the file extension (for example, `zip`) from the list of archive file types.
+2. Add the extension as a file filter (for example, `*.zip`).
+3. Clear the search text so that dnGrep searches by filename rather than file contents.
+
+## Plugins
+
+Plugins allow dnGrep to search binary document formats such as Word, Excel, PowerPoint, and PDF files. Because dnGrep cannot read these formats directly, each plugin extracts the text content from the document first, and then dnGrep searches that text. The options in this section control how text is extracted.
 
 See also: [[Plugin Cache|Plugin-cache]]
 
-### Word (docx) documents
+### Word (docx) Documents
 
 <img src="https://github.com/dnGrep/dnGrep/wiki/Images/options-word.png" width="800"/>
 
-* Extract footnotes - this option will enable extracting footnotes and endnotes.  Footnotes and endnotes are placed at the end of the document text (not by page since the text version of the document is not paginated). The footnote/endnote reference number or symbol may also be added inline in the document text in different formats. Note that including the footnote/endnote reference may affect searching across multiple words.
-    * Not shown
-    * Superscript - this option uses Unicode superscript characters which may not be supported in all fonts.
-    * Full size character - this option will show the reference number/character as a full-size character, which may be not obvious or confusing in line with the document text.
-    * Full size character with parenthesis - adding parenthesis around the reference makes them stand out more.
-	
-    Currently dnGrep supports the six numbering formats for footnotes and endnotes found in the US English version of Word: numbers, upper- and lower-case letters, upper- and lower-case Roman numerals and Chicago style, but more can be added.
+**Extract footnotes** — Extracts footnotes and endnotes, appending them at the end of the document text. Because the text version of the document is not paginated, footnotes and endnotes are not placed by page. The reference marker (number or symbol) can optionally be inserted inline in the document text in the following formats:
 
-* Extract comments - this option will enable extracting comments. The comments are also placed at the end of the document text. Comment reference numbers may also be added inline in the document text, but they are always numbers, starting at zero. The numbers may be shown in these formats:
-    * Not shown
-    * Subscript - this option uses Unicode subscript characters which may not be supported in all fonts.
-    * Full size character with parenthesis
-	
-* Extract headers - this option will extract the header text, once for each header format. 
+- **Not shown** — No inline reference marker is inserted.
+- **Superscript** — Uses Unicode superscript characters. Note that not all fonts support these characters.
+- **Full size character** — Shows the reference as a normal-size character, which may blend in with surrounding text.
+- **Full size character with parentheses** — Wraps the reference in parentheses to make it stand out.
 
-* Extract footers - this o will extract the footer text, once for each footer format.
+> **Note:** Including inline reference markers may interfere with searches that span multiple words.
 
-* Extracted header and footer position - header and footer text may be extracted at the start of each document section where the header or footer changes, or all headers and footers at the end of the document.
+dnGrep currently supports the six footnote/endnote numbering formats used in the US English version of Word: numbers, upper- and lower-case letters, upper- and lower-case Roman numerals, and Chicago style. Additional formats can be added in future versions.
+
+---
+
+**Extract comments** — Extracts comments and appends them at the end of the document text. Comment reference numbers (always starting at zero) can optionally be inserted inline in the following formats:
+
+- **Not shown**
+- **Subscript** — Uses Unicode subscript characters. Not all fonts support these characters.
+- **Full size character with parentheses**
+
+---
+
+**Extract headers** — Extracts header text once for each distinct header format in the document.
+
+**Extract footers** — Extracts footer text once for each distinct footer format in the document.
+
+**Header and footer position** — Header and footer text can be extracted either at the start of each document section where the header or footer changes, or collected together at the end of the document.
 
 ### PDF Files
 
 <img src="https://github.com/dnGrep/dnGrep/wiki/Images/options-plugins.png" width="800"/>
 
-#### PDF to Text  
-PdfToText is an application used to convert PDF files to plain text so dnGrep can search them (it can't search PDF files directly).  This option allows users to fine tune the command line arguments to the PdfToText application to meet their needs. To adjust the PdfToText command line options, first run PdfToText.exe in C:\Program Files\dnGREP\Plugins\PdfSearch with the -h or -? argument to see the list of available command line arguments.  Then modify the command line arguments in the dnGrep Options dialog. The default options will preserve the document layout, and output the text using UTF-8 character encoding with a byte order mark.
+#### PDF to Text
 
+PdfToText converts PDF files to plain text so that dnGrep can search them. This option lets you fine-tune the command-line arguments passed to the PdfToText application.
 
-**tl;dr:** In PDF files you will have the best chance of success if you search for a single word or shortest possible pattern. PDF files are by far the hardest to search accurately and reliably because they do not contain text. PDF files were designed to be visually the same when printed with any printer or viewed on any operating system. A PDF file contains a set of pages, and each page has a set of characters. Each character has a character id, font, size, color, orientation, and location to print the character. There are no words or sentences, and the letters are not written to the file in reading order. To extract text from the document, each letter is associated with its nearest neighbors, and words are formed by using the distance between characters (character and word spacing is not fixed and uniform). There is some degree of error in this process. Given a set of words, the software attempts to join them in lines or blocks of text to either mimic the layout or try to determine the reading order. There are endless different document layouts: single column, multicolumn, brochures, user guides, academic/scientific/engineering journals. A lot of research and development has been spent on solving this problem. There are commercial and open-source tools and libraries, but none that I've found available to dnGrep that does a better job than the existing PDFtoText. You can find something that works well for one document, but not for all. PDFtoText has six different options for extracting text - see the documentation under the XPDF folder in the Plugins\PDFSearch directory. If you want to experiment, you can select a different option by modifying the PDFtoText command line in this section of the Options dialog.
+To see the available arguments, run `PdfToText.exe` from `C:\Program Files\dnGREP\Plugins\PdfSearch` with the `-h` or `-?` flag. Then update the command-line arguments in the dnGrep Options dialog. The default arguments preserve the document layout and output text in UTF-8 encoding with a byte order mark.
+
+> **Tip for best results:** When searching PDF files, use a single word or the shortest possible search pattern. PDF files are the most difficult format to search accurately and reliably — here's why:
+>
+> PDF files were designed purely for visual reproduction — to look identical on any printer or operating system. A PDF page contains individual characters, each with a character ID, font, size, color, orientation, and position. There are no words, sentences, or reading-order guarantees; letters are not stored sequentially in the file.
+>
+> To extract text, the software infers words by measuring the spacing between adjacent characters, then attempts to group words into lines and paragraphs — either following the visual layout or inferring reading order. This process is inherently imprecise, and results vary widely across document layouts (single column, multi-column, brochures, journals, etc.).
+>
+> PdfToText offers six different extraction modes — see the documentation in the XPDF folder under `Plugins\PDFSearch`. You can experiment by modifying the PdfToText command line in this section of the Options dialog.
 
 ##### Multiline Search
-When the text in PDF files wraps to a new line, dnGrep is not able to easily match a search pattern that spans the two lines (it is possible using the multiline option with regular expressions). What was text wrapped to a new line in the original source document is actually separate lines of text when extracted from a PDF. There is an option for "Multiline search" in the **PDF to text** section (this is separate and different from the multiline option on the main window). When checked, the lines of extracted text from the PDF file will be merged into a single line for searching, but then displayed in the original format in the results (because of this, the reported number of lines with matches will be incorrect). This option will only work on simple PDF files exported as a single column of text.
+
+When PDF text is extracted, lines that wrapped in the original document become separate lines of text. This makes it difficult to match a search pattern that spans a line break (though it is possible using the multiline regular expression option).
+
+The **Multiline search** option in the PDF to Text section (separate from the multiline option on the main window) addresses this by merging all extracted lines into a single line before searching. Results are still displayed in the original multi-line format.
+
+> **Note:** Because lines are merged for searching, the reported number of matching lines will be inaccurate. This option works reliably only with simple, single-column PDF files.
 
 ##### PDF Number Style
-When searching PDF text, the results may be shown by line number (of the extracted text file) or by page number (corresponding to the page in the PDF document).
 
-## Plug-in options
+Search results for PDF files can be displayed by **line number** (relative to the extracted text) or by **page number** (corresponding to the actual page in the PDF document).
 
-Enable "Show plain text in preview" to show the text as extracted from the document file. This will create a temporary file to display in the Preview Window.  This temporary file is always created for PDF files but is only created if this option is enabled for Word, Excel and PowerPoint files.
+## General Plugin Options
 
-You may modify the file extensions associated with each plugin.  Note that the old-style Word .doc files need a different plugin from the new .docx file type.
+**Show plain text in preview** — When enabled, the Preview Window displays the plain text extracted from the document rather than the original file. This creates a temporary file for the preview. For PDF files, this temporary file is always created regardless of this setting; for Word, Excel, and PowerPoint files, it is only created when this option is enabled.
 
-The plugins may also be disabled from this section.
+You can modify the file extensions associated with each plugin. Note that legacy Word `.doc` files require a different plugin from the newer `.docx` format.
+
+Plugins can also be individually disabled from this section.
 
