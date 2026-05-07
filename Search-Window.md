@@ -108,15 +108,45 @@ After a search completes:
 - The **Replace** button starts a replace operation — see the [[Replace]] section for details.
 - The **Undo** menu item rolls back a completed replace — see the [[Undo]] section for details.
 
-Results are displayed in a tree. Expand a file node to see its matching lines. Matched lines are shown with a configurable number of surrounding context lines in gray text. Line numbers appear on the left; gaps in the line sequence are indicated by a horizontal divider.
+The results panel offers two views, switchable via **Enable details view in results tree** in the Options dialog.
 
-If the **Preview file** option is enabled, selecting a file or a matched line opens it in the [[Preview Window|Preview-Window]].
+#### Details View
+
+The Details view displays results in a list with columns for file information. 
+
+The Details view has eight columns:
+
+| Column | Description |
+|--------|-------------|
+| **Path** | The relative path from the search directory, as shown in the Tree view. |
+| **Name** | The filename. |
+| **Matches** | The number of matches found in the file. |
+| **Read-only** | Indicates whether the file is read-only. |
+| **Size** | The file size. |
+| **Type** | The file type. |
+| **Date Modified** | The date and time the file was last modified. |
+| **Info** | Additional context — currently used for the Excel sheet name or the PowerPoint slide number. |
+
+Columns can be resized, sorted, and dragged to reorder. All column changes are saved to the dnGrep settings file. Sorting by column uses the same sort logic as the **Sort** menu. Right-click a column header to access a context menu with an option to resize all columns to fit their content.
+
+> **Tip:** Assign a keyboard shortcut to the **Resize columns to fit** action in the Keyboard dialog for quick access when the column widths need to be refreshed after a search.
+
+![](https://github.com/dnGrep/dnGrep/wiki/Images/search-results-details.png)
+
+#### Original Tree View
+
+The original view displays results with file information in a compact view. 
+
+![](https://github.com/dnGrep/dnGrep/wiki/Images/search-results.png)
+
+
+In either view, expand a file node to see its matching lines. Matched lines are shown with a configurable number of surrounding context lines in gray text. Line numbers appear on the left; gaps in the line sequence are indicated by a horizontal divider.
+
+If the **Preview file** option is enabled, selecting a file or a matched line in either view opens it in the [[Preview Window|Preview-Window]].
 
 **Keyboard navigation:**
 - **F3** / **Shift+F3** — Move to the next match / first match in the next file.
 - **F4** / **Shift+F4** — Move to the previous match / last match in the previous file.
-
-![](https://github.com/dnGrep/dnGrep/wiki/Images/search-results.png)
 
 ### Sorting results
 
