@@ -114,6 +114,8 @@ The results panel offers two views, switchable via **Enable details view in resu
 
 The Details view displays results in a list with columns for file information. 
 
+![](https://github.com/dnGrep/dnGrep/wiki/Images/search-results-details.png)
+
 The Details view has eight columns:
 
 | Column | Description |
@@ -130,8 +132,6 @@ The Details view has eight columns:
 Columns can be resized, sorted, and dragged to reorder. All column changes are saved to the dnGrep settings file. Sorting by column uses the same sort logic as the **Sort** menu. Right-click a column header to access a context menu with an option to resize all columns to fit their content.
 
 > **Tip:** Assign a keyboard shortcut to the **Resize columns to fit** action in the Keyboard dialog for quick access when the column widths need to be refreshed after a search.
-
-![](https://github.com/dnGrep/dnGrep/wiki/Images/search-results-details.png)
 
 #### Original Tree View
 
