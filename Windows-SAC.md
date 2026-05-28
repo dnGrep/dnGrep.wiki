@@ -10,9 +10,11 @@ For more information, see the [Windows Smart App Control FAQ](https://support.mi
 
 ## Solution: Disable Windows Smart App Control
 
-Unlike Windows SmartScreen, SAC does **not** offer a "Run anyway" bypass option — if SAC blocks an application, the only solution is to disable SAC for all applications.
+Unlike Windows SmartScreen, SAC does **not** offer a "Run anyway" bypass option â€” if SAC blocks an application, the only solution is to disable SAC.
 
 > !! **Important:** Once SAC is turned off, it cannot be re-enabled without reinstalling Windows. Consider this before making the change.
+
+> !! **Important:** Disabling SAC will affect all applications, not just dnGrep.
 
 ### Steps to Disable SAC
 
@@ -27,11 +29,11 @@ SAC has three modes:
 |---|---|
 | **On** | Blocks apps that don't meet trust requirements |
 | **Evaluation** | Silently monitors apps to determine if SAC is suitable for your usage |
-| **Off** | Disabled — all apps are allowed to run |
+| **Off** | Disabled â€” all apps are allowed to run |
 
 ### Check Current SAC Status
 
-If you're unsure whether SAC is enabled, follow steps 1–3 above and check the current setting before making any changes.
+If you're unsure whether SAC is enabled, follow steps 1â€“3 above and check the current setting before making any changes.
 
 ## Code Signing
 
