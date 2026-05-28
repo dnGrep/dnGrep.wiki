@@ -11,6 +11,8 @@ It searches files for lines matching a given [[regular expression|Regular-Expres
 2. Install or extract the application.
 3. Launch dnGREP, enter a search pattern, select a folder, and click **Search**.
 
+If dnGrep does not start, check your [[Windows Smart App Control (SAC) settings|Windows-SAC]].
+
 For more details, see [[Start from Windows File Explorer|Start-from-Windows-File-Explorer]].
 
 ## Features
