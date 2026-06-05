@@ -21,7 +21,7 @@
   * [[Search Patterns|Search-Patterns]]
   * [[Regular Expressions|Regular-Expressions]]
   * [[XPath]]
-  * [[Phonetic]]
+  * [[Fuzzy Search|Fuzzy-Search]]
   * [[Byte|Byte-Search-and-Binary-Files]]
   * [[Windows Smart App Control|Windows-SAC]]
 * [[Keyboard Shortcuts|Keyboard]]
