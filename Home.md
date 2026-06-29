@@ -19,7 +19,7 @@ For more details, see [[Start from Windows File Explorer|Start-from-Windows-File
 
 ### Search
 - Plain text, [[Regular expression|Regular-Expressions]], and [[XPath]] search (including case-insensitive)
-- [[Fuzzy-Search]] search using Optimal String Alignment (OSA) distance
+- [[Fuzzy|Fuzzy-Search]] search using Optimal String Alignment (OSA) distance
 - Search for byte sequences in binary or text files
 - Search in archives — ZIP, 7z, RAR, JAR, and many more
 - Search MS Word, Excel, PowerPoint, and PDF documents
