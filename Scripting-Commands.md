@@ -134,7 +134,7 @@ If the `copy` command cannot copy all files successfully, it will stop the scrip
 | set | timerangeto | *number* | Past upper limit |
 | set | hoursfrom | *number* | deprecated, use timerangefrom |
 | set | hoursto | *number* | deprecated, use timerangeto |
-| set | searchtype | Regex / XPath / PlainText / Soundex / Hex | Regular expression, XPath, Text, Phonetic, Byte |
+| set | searchtype | Regex / XPath / PlainText / Fuzzy / Hex | Regular expression, XPath, Text, Fuzzy, Byte |
 | set | searchfor | *pattern* | Search for |
 | set | replacewith | *text* | Replace with |
 | set | global | True / False | Global |

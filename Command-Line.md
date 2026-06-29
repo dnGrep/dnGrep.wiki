@@ -51,7 +51,7 @@ Arguments:
 /st [type]  
 -st [type]  
 -searchType [type]  
-    Sets the type of search - must be one of: PlainText, Regex, XPath, or Soundex.  
+    Sets the type of search - must be one of: PlainText, Regex, XPath, or Fuzzy.  
 
 /cs [True/False]  
 -cs [True/False]  

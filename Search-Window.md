@@ -65,7 +65,7 @@ Choose one of the following search modes:
 - **[[Regular expression|Regular-Expressions]]** — Match files using a regex pattern.
 - **[[XPath]]** — Match XML files using an XPath expression.
 - **Text** — Plain text search.
-- **[[Phonetic]]** — Approximate (sounds-like) text search.
+- **[[Fuzzy|Fuzzy-Search]]** — Approximate string matching.
 - **[[Byte|Byte-Search-and-Binary-Files]]** — Search for specific byte sequences.
 
 ### Search and replace fields

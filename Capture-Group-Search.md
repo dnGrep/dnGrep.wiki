@@ -7,7 +7,7 @@ Set the file search pattern to "Regex", and check the new "Capture group search"
 The file filter pattern regular expression must have one or more [capture groups](https://docs.microsoft.com/en-us/dotnet/standard/base-types/grouping-constructs-in-regular-expressions) in it.  
 The "Search for" field must contain [numbered or named reference](https://docs.microsoft.com/en-us/dotnet/standard/base-types/substitutions-in-regular-expressions) to capture groups.
 The "Search for" may be just a capture group reference or any combination of text and references to one or more capture groups.
-The "Search for" pattern may be of any type:  Regex, Text, XPath or Phonetic. 
+The "Search for" pattern may be of any type:  Regex, Text, XPath or Fuzzy. 
 If "Search for" pattern is a regular expression and the result of the capture group substitution is not a valid regular expression, that file will be silently skipped.
 
 Some simple examples:

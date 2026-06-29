@@ -5,5 +5,5 @@
 ### Regex options
 The match timeout limits how long the regular expression engine will attempt to resolve a regular expression before it times out. This prevents processing expressions and input strings that require excessive backtracking.
 
-### Phonetic search
-Match threshold specifies criteria for phonetic search. Lower number matches more words, while higher number is more precise.
+### Fuzzy search
+Match threshold specifies criteria for Fuzzy search. Lower number matches more words, while higher number is more precise.

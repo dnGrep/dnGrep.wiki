@@ -36,12 +36,12 @@ Five search modes are available:
 - **Text** — Plain text search. The fastest option, but without the flexibility of patterns.
 - **[[Regular Expressions|Regular-Expressions]]** — Pattern-based search using regex syntax. More flexible than plain text, though slightly slower.
 - **[[XPath]]** — An XML query language. Only works with valid XML files.
-- **[[Phonetic]]** — Approximate search useful when the exact spelling of a search term is unknown.
+- **[[Fuzzy|Fuzzy-Search]]** — Approximate string matching useful when the exact spelling of a search term is unknown.
 - **[[Byte|Byte-Search-and-Binary-Files]]** — Search for a specific sequence of bytes in binary or text files.
 
 The following additional options modify search behavior for some search types:
 
-- **Global** — When enabled, returns all matches in each file. When disabled, dnGrep stops after the first match in each file, which can significantly speed up searches when you only need to know whether a file contains a match. This option applies to Regular Expression and Text searches; it is not used for XPath, Phonetic, or Byte searches. (Global search is not a feature of the .NET regular expression engine; dnGrep implements it separately.)
+- **Global** — When enabled, returns all matches in each file. When disabled, dnGrep stops after the first match in each file, which can significantly speed up searches when you only need to know whether a file contains a match. This option applies to Regular Expression and Text searches; it is not used for XPath, Fuzzy, or Byte searches. (Global search is not a feature of the .NET regular expression engine; dnGrep implements it separately.)
 - **Multiline** — Allows the search pattern to span multiple lines. In regex mode, this enables the multiline flag in the [[regular expressions|Regular-Expressions]] engine.
 - **Match dot as newline** — Also known as "Singleline", this regex option treats the entire file as a single string, so a dot (`.`) matches any character including newlines.
 - **[[Boolean operators|Boolean-operators]]** — Enables searching for multiple patterns simultaneously.

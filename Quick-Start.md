@@ -5,7 +5,7 @@
 2. Click the browse `…` button at the top to select the folder you want to search.
 
 3. Type your search pattern in the **Search for** field. The format depends on the selected search mode:
-   - **Text** or **Phonetic** — enter plain text.
+   - **Text** or **Fuzzy** — enter plain text.
    - **Regular expression** — enter a [[regular expression|Regular-Expressions]] pattern.
    - **XPath** — enter an [[XPath]] expression.
 
