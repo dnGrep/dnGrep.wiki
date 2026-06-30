@@ -1,117 +1,116 @@
-Scripting is a way to automate most of the actions on the dnGrep main window. Scripts may be run from the "Scripts" menu, from the Script Editor, or from a command line argument.
+Scripting automates most actions available on the dnGrep main window. Scripts can be run from the **Scripts** menu, from the Script Editor, or as a command-line argument.
 
-**About Scripts**
+## About Scripts
 
-Scripts are simple text files with a .gsc file extension using a set of keywords.  
+Scripts are plain text files with a `.gsc` file extension that use a set of keywords.
 
-Script files are stored in the "Scripts" subdirectory of the application data folder.  If dnGrep is installed in the Program Files folder, then the application data folder is C:\Users\\_username_\\AppData\Roaming\dnGREP.  If dnGrep is installed in another location or run as a portable application, the application data folder is the same directory where dnGREP.exe is located.  
+Script files are stored in the `Scripts` subfolder of the application data folder:
+- Installed version (Program Files): `C:\Users\<username>\AppData\Roaming\dnGREP\Scripts`
+- Portable version: the `Scripts` subfolder in the same directory as `dnGREP.exe`
 
-When running dnGrep, open the application data folder from the About - Application data and logs menu.
+To open the application data folder from within dnGrep, go to **About** > **Application data and logs**.
 
-Save your scripts using the *.gsc file extension in the "Scripts" folder, or another subdirectory under the Scripts folder.  The Scripts menu on the dnGrep main window will follow the subdirectory structure you create when saving your scripts.  The subdirectories are included in the script file key, so the same named script can be found in different subfolders.  For example, if the file 'testscript.gsc' is in the 'Scripts\cpp' folder, the script file key is: `cpp\testscript`
+Save your scripts with the `.gsc` extension in the `Scripts` folder or a subfolder beneath it. The **Scripts** menu on the main window mirrors the subfolder structure you create. Subfolders are included in the script file key, so scripts with the same name can exist in different subfolders. For example, if `testscript.gsc` is in the `Scripts\cpp` folder, its script file key is `cpp\testscript`.
 
-***
-**Creating Scripts**
+## Creating Scripts
 
 <img src="https://user-images.githubusercontent.com/17227248/204102232-a2025011-1431-4e2b-b911-6052e693a032.png" width="400"/>
 
-Create a new script using the Scripts - New Script menu item and the Script Editor window will open. 
+To create a new script, go to **Scripts** > **New Script** to open the Script Editor.
 
-Enter commands in the script and as you enter command, the editor will suggest keywords based on the current context. The keywords must be entered exactly as suggested in the editor and shown in the tables below.  The tooltips shown in the editor are hints for how the command or property is used in the application. 
+Enter commands in the editor. As you type, the editor suggests keywords based on the current context. Keywords must be entered exactly as suggested in the editor and as shown in the tables below. Tooltips in the editor explain how each command or property is used in the application.
 
-- Ctrl+Space will open the command suggestions.  
-- Space, Enter or Tab will accept the suggestion.  
-- Esc will clear the tooltips.
+- **Ctrl+Space** — Open the command suggestions.
+- **Space**, **Enter**, or **Tab** — Accept the suggestion.
+- **Esc** — Clear the tooltips.
 
-You may include comments and blank lines in the script - comment lines begin with `//`. 
+You may include comments and blank lines in the script. Comment lines begin with `//`.
 
-To include spaces a command value, enclose the value in double quotes:  `set serachfor "apples "`
+To include spaces in a command value, enclose the value in double quotes: `set searchfor "apples "`
 
-***
-**Running Scripts**
+## Running Scripts
 
-While scripts are running, the dnGrep main window is still active.  The Cancel button or Cancel script menu item will cancel the script.  
+While a script is running, the dnGrep main window remains active. Use the **Cancel** button or the **Cancel script** menu item to stop the script.
 
-If the script has errors, the script messages window will pop up.  
+If the script contains errors, the script messages window will open automatically.
 
-If you want confirmation that the script run has finished, include the `messages` command in the script.
+To confirm that a script has finished, include the `messages` command in your script.
 
 **Run options:**
 
-1. Run scripts from the dnGrep main window 'Scripts' menu.  Click a script name below the separator or in sub-menus to run it. 
+1. **Scripts menu** — On the main window, open the **Scripts** menu and click a script name below the separator, or browse the submenus.
 
-1. You can also create and run a script without saving it: create a new script, enter the commands, and use the Tools - Run menu in the Script Editor to run the script. Close the editor without saving.
+2. **Run without saving** — Create a new script, enter the commands, then use **Tools** > **Run** in the Script Editor. Close the editor without saving.
 
-1. To run a script from the command line, use the `/sc`, `-sc`, or `-script` flag followed by the script file key. 
+3. **Command line** — Use the `/sc`, `-sc`, or `-script` flag followed by the script file key:
 
-`dnGrep.exe -sc testscript`
+   `dnGrep.exe -sc testscript`
 
-Will run the C:\Users\\_username_\\AppData\Roaming\dnGREP\Scripts\testscript.gsc file.
+   This runs `C:\Users\<username>\AppData\Roaming\dnGREP\Scripts\testscript.gsc`. Any additional command-line arguments are applied before the script runs.
 
-If other command line arguments are also included, they will be applied before the script is run.
+## Command Reference
 
-***
 Script commands take one of three forms:
-- **command target value**, for example, `set folder c:\testfiles`
-- **command value**, for example, `copyfiles c:\newfolder`
-- **command**, for example, `search`
 
-***
-**dnGrep Script Commands**
+- **command target value** — for example, `set folder c:\testfiles`
+- **command value** — for example, `copyfiles c:\newfolder`
+- **command** — for example, `search`
+
+### Commands
 
 | Command | Target | Value | Description |
 | --- | :---: | :---: | --- |
-| set | X | X | set a property with a value |
-| search | | | start the search |
-| replace | | | replace matches |
-| sort | | | sort the results with the current sort options |
-| report | X | X | write a report |
-| run | X | X | run an external command |
-| include | X | X | include another script file in this script |
-| bookmark | X | X | use, add, or remove bookmarks |
-| resetfilters | | | change file filters to back to their default values |
-| undo | | | undo the last replace operation |
-| copyfilenames | | | copy the file names of the results to the clipboard |
-| copyresults | | | copy the result tree text to the clipboard |
-| copyfiles | | X | copy result files to a new location |
-| movefiles | | X | move results files to a new location |
-| deletefiles | | | delete the result files |
-| copy | | X | copy results files with rename for backup (see notes below for arguments) |
-| expandfilefilters | | X | expand or collapse the file filters panel |
-| maximizeresults | | X | maximize or restore the results panel |
-| expandresultoptions | | X | expand or collapse the result options panel |
-| messages | | | show the script messages window at the conclusion of the script run |
-| exit | | | close all windows and exit dnGrep |
+| set | X | X | Set a property with a value |
+| search | | | Start the search |
+| replace | | | Replace matches |
+| sort | | | Sort the results with the current sort options |
+| report | X | X | Write a report |
+| run | X | X | Run an external command |
+| include | X | X | Include another script file |
+| bookmark | X | X | Use, add, or remove bookmarks |
+| resetfilters | | | Reset file filters to their default values |
+| undo | | | Undo the last replace operation |
+| copyfilenames | | | Copy the file names of the results to the clipboard |
+| copyresults | | | Copy the result tree text to the clipboard |
+| copyfiles | | X | Copy result files to a new location |
+| movefiles | | X | Move result files to a new location |
+| deletefiles | | | Delete the result files |
+| copy | | X | Copy result files with rename for backup (see notes below) |
+| expandfilefilters | | X | Expand or collapse the file filters panel |
+| maximizeresults | | X | Maximize or restore the results panel |
+| expandresultoptions | | X | Expand or collapse the result options panel |
+| messages | | | Show the script messages window when the script finishes |
+| exit | | | Close all windows and exit dnGrep |
 
-**Notes**
+### Notes
 
-At the start of the script run, the current settings in the main window are the initial conditions for the run. So, the script must set properties as required for the script run.  A named bookmark may be used to initialize the properties. Or an initialization script can be created to just set the initial properties, and then that script can be included in multiple script files.
+At the start of a script run, the current settings on the main window are the initial conditions. The script must set any properties required for the run. A named bookmark can be used to initialize properties, or you can create a dedicated initialization script and include it in multiple script files.
 
-The `replace` command will replace all matches in all writable files. There is no option for selecting matches for replacement. In script mode, it is assumed you accept all the message boxes that would appear when running normally.  
+The `replace` command replaces all matches in all writable files. There is no option for selecting individual matches. In script mode, all message boxes that would appear during a normal run are automatically accepted.
 
-The `movefiles` and `copyfiles` commands will stop if they encounter an existing file in the destination directory.
+The `movefiles` and `copyfiles` commands stop if they encounter an existing file in the destination directory.
 
-The `deletefiles` command can either move files to the Recycle Bin or delete them permanently depending on the user option setting in the Options dialog.
+The `deletefiles` command moves files to the Recycle Bin or deletes them permanently, depending on the setting in the Options dialog.
 
-The `copy` command has a different format than the other scripting commands as it has four optional arguments:
+The `copy` command uses a different format from the other commands, with four optional arguments:
 
 `copy -match [pattern] -rename [pattern] -overwrite [True/False] -out [destination]`
 
-The intent of the copy command is to create file backups before modification, but can be used to copy files anywhere, optionally renaming them. The command operates on all files in the current result set. 
-The `-match` and `-rename` arguments are regular expressions. The match pattern should contain a capture group which is referenced in the rename pattern. Using regular expressions with capture groups provides many options for renaming files.
-The default for `-overwrite` is false,
-The default for the `-out` output directory is the same directory as the source file. The path to the destination directory may be a relative path or fully qualified path.
-If the `copy` command cannot copy all files successfully, it will stop the script execution.
+The `copy` command is intended for creating file backups before modification, but it can also be used to copy files anywhere with optional renaming. It operates on all files in the current result set.
 
+The `-match` and `-rename` arguments are regular expressions. The match pattern should contain a capture group referenced in the rename pattern, providing flexible renaming options.
 
-***
-**Set command targets and values:**
+The default for `-overwrite` is `false`. The default output directory (`-out`) is the same directory as the source file. The path may be relative or fully qualified.
 
-| Command | Target | Value | Field Name |
+If the `copy` command cannot copy all files successfully, script execution stops.
+
+### Set Command Properties
+
+| Command | Target | Value | Field name |
 | --- | --- | --- | --- |
 | set | folder | *path or file* | Folder |
 | set | pathtomatch | *pattern* | Patterns to match |
-| set | pathtoignore | *pattern | Patterns to ignore |
+| set | pathtoignore | *pattern* | Patterns to ignore |
 | set | searchinarchives | True / False | Search in archives |
 | set | patterntype | Regex / Asterisk / Everything | File pattern: Regular expression, Wildcard, Everything |
 | set | searchparallel | True / False | Search parallel |
@@ -127,7 +126,7 @@ If the `copy` command cannot copy all files successfully, it will stop the scrip
 | set | includebinary | True / False | Include binary files |
 | set | followsymlinks | True / False | Follow symbolic links |
 | set | filedatefilter | All / Modified / Created | All dates, Modified, Created |
-| set | filetimerange | All / Dates / Minutes / Hours/ Days / Weeks / Months /Years | Date from / to, or Past time range |
+| set | filetimerange | All / Dates / Minutes / Hours / Days / Weeks / Months / Years | Date from / to, or Past time range |
 | set | startdate | *date time* | From date as a string (see note below) |
 | set | enddate | *date time* | To date as a string (see note below) |
 | set | timerangefrom | *number* | Past lower limit |
@@ -155,12 +154,12 @@ If the `copy` command cannot copy all files successfully, it will stop the scrip
 | set | wraptext | True / False | Wrap text |
 | set | resultszoom | *number* | Zoom |
 | set | sorttype | FileNameDepthFirst | Path and filename, depth first |
-|| sorttype | FileNameBreadthFirst| Path and filename, breadth first |
-|| sorttype | FileNameOnly | File name only |
-|| sorttype | FileTypeAndName | File type and name |
-|| sorttype | Size | File size |
-|| sorttype | Date | Last write time |
-|| sorttype | MatchCount | Match count |
+| set | sorttype | FileNameBreadthFirst | Path and filename, breadth first |
+| set | sorttype | FileNameOnly | File name only |
+| set | sorttype | FileTypeAndName | File type and name |
+| set | sorttype | Size | File size |
+| set | sorttype | Date | Last write time |
+| set | sorttype | MatchCount | Match count |
 | set | sortdirection | Ascending / Descending | |
 | set | reportmode | FullLine / Matches / Groups | Full lines, Matches only, Capture groups only |
 | set | fileinformation | True / False | Include file and line information |
@@ -170,12 +169,15 @@ If the `copy` command cannot copy all files successfully, it will stop the scrip
 | set | separatelines | True / False | Show each match or group on a separate line |
 | set | listitemseparator | *text* | Separator for multiple matches or groups on a line |
 
-**Notes**
+**Encoding**
 
-Encoding is set using the [Code Page](https://en.wikipedia.org/wiki/Code_page). Set the Encoding value to `65001` for UTF-8, or `-1` for Auto detection. In dnGrep, the code page is shown in the file information tooltip on the results tree: `Encoding: Unicode (UTF-8) cp65001`. 
+Set encoding using the [code page](https://en.wikipedia.org/wiki/Code_page) number. Use `65001` for UTF-8, or `-1` for Auto detection. The code page is shown in the file information tooltip on the results tree: `Encoding: Unicode (UTF-8) cp65001`.
 
-Date time values should use [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) formatting, but some date time formats for your locale may also work.  
-~~~text
+**Date and time**
+
+Date time values should use [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) formatting, though some locale-specific formats may also work:
+
+```text
   YYYY-MM-DD
   YYYY-MM-DDThh:mm:ssZ
   YYYY-MM-DDThh:mm:ss±hh:mm
@@ -189,50 +191,44 @@ where:
      mm   = two digits of minute (00 through 59)
      ss   = two digits of second (00 through 59)
      TZD  = time zone designator (Z or +hh:mm or -hh:mm)
-~~~
+```
 
-***
-**Run command targets and values:**
+### run Command
 
 | Command | Target | Value | Description |
 | --- | --- | --- | --- |
 | run | powershell | *path and file name* | Run a PowerShell script (*.ps1) |
 | run | cmd | *path and file name* | Run a batch file (*.bat or *.cmd) |
 
-***
-**Include command targets and values:**
+### include Command
 
 | Command | Target | Value | Description |
 | --- | --- | --- | --- |
 | include | script | *script key* | Include another script in this script |
 
-**Note**
+The script key is the file name without extension. If the script file is in a subfolder of the `Scripts` folder, include the folder path below `Scripts` in the key. For example, if `testscript.gsc` is in the `Scripts\cpp` folder, the key is `cpp\testscript`.
 
-The script key is the file name of the script file, without extension.  If the script file is in a subdirectory of the "Scripts" folder, include the folder paths below the Scripts folder in key. For example, if the file 'testscript.gsc' is in the 'Scripts\cpp' folder, the key is: `cpp\testscript`
-
-***
-**Report command targets and values:**
+### report Command
 
 | Command | Target | Value | Description |
 | --- | --- | --- | --- |
 | report | full | *path and file name* | The full report including the search parameters |
 | report | text | *path and file name* | The customizable text-only report |
-| report | csv | *path and file name* | The customizable csv report |
+| report | csv | *path and file name* | The customizable CSV report |
 
-***
-**Bookmark command targets and values:**
+### bookmark Command
 
 | Command | Target | Value | Description |
 | --- | --- | --- | --- |
 | bookmark | use | *bookmark name* | Apply the named bookmark settings |
 | bookmark | add | *bookmark name or empty* | Create a new bookmark with optional name |
-| bookmark | addfolder | *bookmark name or empty* | Create a new folder linked bookmark with optional name |
-| bookmark | remove | *bookmark name or empty* | Remove the named bookmark, or current bookmark if empty |
-| bookmark | removefolder | *bookmark name or empty* | Remove the named folder linked bookmark, or disassociate the folder if empty |
+| bookmark | addfolder | *bookmark name or empty* | Create a new folder-linked bookmark with optional name |
+| bookmark | remove | *bookmark name or empty* | Remove the named bookmark, or the current bookmark if empty |
+| bookmark | removefolder | *bookmark name or empty* | Remove the named folder-linked bookmark, or disassociate the folder if empty |
 
-***
-**Validation**
-In the Script Editor, use Tools - Validate to check the script.  The validator is also run when saving the script.
+## Validation
+
+In the Script Editor, use **Tools** > **Validate** to check the script. Validation also runs automatically when saving.
 
 <img src="https://user-images.githubusercontent.com/17227248/204103377-fcb65680-fea4-459a-a63f-b607897ef589.png" width="400"/>
 

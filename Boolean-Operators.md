@@ -1,42 +1,48 @@
-When the **Boolean operators** search option is checked, you can add Boolean operators between multiple search patterns in the **Search for** box. This will combine different search patterns into a single operation. 
+When the **Boolean operators** search option is checked, you can combine multiple search patterns in the **Search for** field using Boolean operators, evaluating them as a single operation.
 
-Each search pattern is run separately, and a sub-search will evaluate to TRUE if a match is found, and FALSE if no match is found for that pattern. 
+Each search pattern is run independently. A sub-search evaluates to `true` if a match is found, or `false` if no match is found. The results of all sub-searches are then logically combined: the full set of matches is returned only when the overall expression evaluates to `true`.
 
-Then, the results of each sub-search are logically combined to produce a single result and return all of the matches only if the whole expression evaluates to TRUE.
+If matches from two different sub-searches overlap, they are merged into a single match.
 
-If two matches from different sub-searches overlap, they will be joined into a single match.
-
-The Boolean expression is evaluated within a scope of one line of a text file, or for the whole file if the `Multiline` option is selected.
-
+The Boolean expression is evaluated within the scope of one line of a text file, or across the whole file when the **Multiline** option is selected.
 
 ### Operators
-dnGrep supports the following Boolean operators (which are not case sensitive) in order of precedence:
-* **NOT** is a unary operator, inverting the value of the following expression.
-* **AND** is a binary operator returning true if both operands are true.
-* **NAND** is a binary operator that is equivalent to `not (A and B)`.
-* **XOR** is a binary operator returning true if either operand is true, but false if both are true.
-* **OR** is a binary operator returning true if either operand is true.
-* **NOR** is a binary operator that is equivalent to `not (A or B)`. 
 
-Using precedence, combined operators are evaluated this way:
+dnGrep supports the following Boolean operators (case-insensitive), listed in order of precedence:
+
+| Operator | Type | Description |
+|----------|------|-------------|
+| **NOT** | Unary | Inverts the value of the following expression. |
+| **AND** | Binary | Returns `true` if both operands are `true`. |
+| **NAND** | Binary | Equivalent to `not (A and B)`. |
+| **XOR** | Binary | Returns `true` if exactly one operand is `true`. |
+| **OR** | Binary | Returns `true` if either operand is `true`. |
+| **NOR** | Binary | Equivalent to `not (A or B)`. |
+
+Using precedence, compound expressions are evaluated as follows:
+
 ```
-A or B and C		is	A or (B and C)
-A and B or C and D	is	(A and B) or (C and D)
-A and B and C or D	is	((A and B) and C) or D
-not A and B or C	is	((not A) and B) or C
+A or B and C         is   A or (B and C)
+A and B or C and D   is   (A and B) or (C and D)
+A and B and C or D   is   ((A and B) and C) or D
+not A and B or C     is   ((not A) and B) or C
 ```
 
-Parentheses are used to alter the order of evaluation:
+Parentheses can be used to change the order of evaluation:
+
 ```
-A or B and C		not equal to	(A or B) and C
-A and B or C and D	not equal to	A and (B or C) and D
+A or B and C         is not equal to   (A or B) and C
+A and B or C and D   is not equal to   A and (B or C) and D
 ```
 
-Note that `not A` is a valid expression, but `A not B` is not valid expression. The expression must include a binary operator:\
+Note that `not A` is a valid expression, but `A not B` is not a valid expression. A binary operator is required between terms:
+
 `A and not B` or `A or not B`
 
-**Quoting the Search Patterns** \
-To include the Boolean operators, parentheses, or white space in the search pattern, the search pattern must be enclosed in back quotes or angle brackets. These two options were chosen for the least interference with regular expression characters (which include all the characters on the keyboard).
+### Quoting Search Patterns
+
+To include Boolean operators, parentheses, or whitespace within a search pattern, enclose the pattern in back quotes or angle brackets. These delimiters were chosen to minimize interference with regular expression syntax.
+
 ```
 `apples and oranges` or bananas
 <apples and oranges> or bananas
@@ -46,19 +52,20 @@ To include the Boolean operators, parentheses, or white space in the search patt
 <((\"".+?\"")|('.+?'))> and \d+
 ```
 
-### Early Exit 
-The Boolean expression is evaluated after each search pattern is run. If the expression will evaluate to FALSE no matter the outcome of the remaining search patterns, the search will stop and move on to the next line or next file. If, on the other hand, the expression will always evaluate to TRUE, the remaining search patterns will be still run to capture all the remaining matches.
+### Early Exit
 
+The Boolean expression is evaluated after each sub-search completes. If the remaining patterns cannot change the outcome — that is, the expression will evaluate to `false` regardless — the search stops and moves on to the next line or next file. Conversely, if the expression is already guaranteed to evaluate to `true`, the remaining sub-searches are still run to capture all remaining matches.
 
 ### Negative Expressions
-With the NOT, NAND and NOR operators, it is possible to make expressions that evaluate to TRUE when no matches are found. In this case, dnGrep will mark the whole line (including empty lines), or whole file if in `Multiline` mode, as a match.
- 
-### Replace
-If the search type was "Text" you will be able to also use the Replace function. \
-However, Replace is not enabled for Regex searches with Boolean operators. \
-Regex Replace is far more complicated with many special cases, and is not suitable for the combined result sets.
 
-&nbsp; \
+With the **NOT**, **NAND**, and **NOR** operators, an expression can evaluate to `true` even when no matches are found. In that case, dnGrep marks the entire line (including empty lines) as a match, or the entire file when **Multiline** mode is active.
+
+### Replace
+
+If the search type is **Text**, the Replace function is also available with Boolean operators.
+
+Replace is not available for **Regex** searches with Boolean operators. Regex replace involves many special cases that make it unsuitable for use with combined result sets.
+
 &nbsp;
 
 ![](https://github.com/dnGrep/dnGrep/wiki/Images/boolean-operators.png)
