@@ -25,6 +25,11 @@ To use Everything, install version 1.4 or 1.5a and select the **Everything** rad
 ## Parallel Search
 
 Enable **Search parallel** to process multiple files on separate threads simultaneously. Windows will use as many threads as possible while keeping some free for other processes. If parallel searching causes your machine to slow down, you can reduce the number of threads in the Options dialog — though you cannot increase beyond the system default.
+Enable **Search parallel** to process multiple files on separate threads simultaneously. Windows will use as many threads as possible while keeping some free for other processes. If parallel searching slows your machine, you can lower the number of threads in the Options dialog, but you cannot raise it above the system default. See [[Search Options|Search-Options]].
+
+### Memory use
+
+When searching very large files in parallel, dnGrep holds back large files until others finish, so they are not all loaded at once. To use less memory, lower the **Memory limit for files searched in parallel** in the Options dialog. Searches of very large files may then be slower. To use more memory for speed, raise the limit or select **No fixed limit**. See [[Search Options|Search-Options]].
 
 ## Filter Efficiency
 
@@ -38,6 +43,8 @@ Most filters retrieve file metadata without opening the files themselves, but a 
 ## Archives
 
 When searching inside archives, avoid [solid](https://en.wikipedia.org/wiki/Solid_compression) archives (some `.7z` and `.rar` archives are created solid). Extracting files from a solid archive is very slow. If you need to search a solid archive repeatedly, it is worth extracting all its files to a folder and searching those directly, or re-archiving in a non-solid format.
+
+Files in archives are extracted to memory when they are small enough, and to a temporary file when they are larger. Raise **Extract archive files to memory up to (MB)** in the Options dialog for faster searches if you have plenty of memory, or lower it to use less. See [[Search Options|Search-Options]].
 
 ## Document Plugins (PDF, Word, Excel, etc.)
 

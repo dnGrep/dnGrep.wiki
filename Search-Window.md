@@ -49,7 +49,7 @@ The expanded filter panel includes the following options:
 - **Filter** — Select a [[filter file|File-Filters]] to exclude files by pattern.
 - **Use .gitignore** (shown only if [[git|https://git-scm.com/]] is installed) — Excludes files and folders as specified in `.gitignore`.
 - **Skip remote cloud storage files** — Skips OneDrive and similar cloud-backed files.
-- **Search parallel** — Enables or disables multi-threaded searching.
+- **Search parallel** — Enables or disables multi-threaded searching. To limit the threads or the memory used by large files, see [[Search Options|Search-Options]].
 - **Encoding** — Specifies the file encoding to use. Defaults to "Auto detection".
 
 ## What to Search For

@@ -1,22 +1,3 @@
-## Search Options
-
-### Enable autocomplete in text input boxes
-The autocomplete feature sometimes gets in the way. You can disable it here.
-
-### Number of matches to auto stop search
-The main window Search button has an option to stop after the number of matches set here. 
-
-### Number of matches to auto pause search
-The main window Search button has an option to pause the search after the number of matches set here. 
-
-### Maximum number of parallel searches
-﻿The default number of parallel searches is set to utilize however many threads the underlying scheduler provides. This option is used to set a fixed limit on how many concurrent tasks will be used. This means you can decrease the number, but default (No fixed limit) will always use a many as can be scheduled. Use this option if dnGrep is impacting the performance of other applications. If you are interested, a log message has been added to the dnGrep log file to record how many parallel tasks were used in the search. 
-
-### After searching set the input focus
-Two options, the keyboard focus goes to the Results Tree or the "Search for" input text box.
-
-<img src="https://github.com/dnGrep/dnGrep/wiki/Images/options-results.png" width="800"/>
-
 ## Search results
 
 ### Enable sticky scroll in the Results tree
