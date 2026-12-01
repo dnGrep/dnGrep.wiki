@@ -190,7 +190,7 @@ The first search extracts the strings and writes the cache. Later searches use t
 
 ## See also
 
-- Searching with regular expressions
-- Hex search
-- Searching in archives
-- Options and cache settings
+- [Searching with regular expressions](Regular-Expressions)
+- [Hex search](Byte-Search-and-Binary-Files)
+- [Searching in archives](Archive-Search)
+- [Cache settings](Plugin-Cache)
