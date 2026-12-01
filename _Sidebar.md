@@ -10,6 +10,7 @@
   * [[Syntax Highlighting|Syntax-Highlighting]]
   * [[Scripts|Scripting-Commands]]
   * [[Boolean operators|Boolean-operators]]
+  * [[Searching in binary files|Search-in-Binary-Files]]
   * [[Custom Actions|Custom-Actions]]
   * [[Settings]]
   * [[Bookmarks]]
