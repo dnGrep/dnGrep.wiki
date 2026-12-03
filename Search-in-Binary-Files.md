@@ -136,7 +136,7 @@ A cache that is incomplete or damaged is ignored and rebuilt. You can delete the
 | Feature | Behavior |
 |---|---|
 | **Include binary files** | Must be checked in the main window for binary files to be searched at all. |
-| **Encoding in the main window** | If you select a specific encoding, binary files are read as text in that encoding and no strings are extracted. Leave it on **Auto** to use string extraction. |
+| **Encoding in the main window** | Not used for binary files. The encoding selected in the main window is applied to the text files only; binary files use the options described above, including their own ANSI code page. To get the old behavior, turn off the binary string option. |
 | **Hex search** | Unchanged. A Hex search finds byte patterns, and the strings are not extracted. |
 | **Plugins** (PDF, Word, Excel, OpenXml and others) | Files handled by a plugin are processed by that plugin, not by string extraction. |
 | **Replace** | Not supported for binary files. Binary files are search only. |
@@ -161,7 +161,7 @@ A cache that is incomplete or damaged is ignored and rebuilt. You can delete the
 ## Troubleshooting and FAQ
 
 **My binary file is not searched at all.**
-Check that **Include binary files** is checked in the main window, that the file name matches the file pattern, and that **Search for text strings in binary files** is on in Options. If you chose a specific encoding in the main window, set it back to **Auto**.
+Check that **Include binary files** is checked in the main window, that the file name matches the file pattern, and that **Search for text strings in binary files** is on in Options. To search a binary file as text in a specific encoding, as in earlier versions, turn that option off and select the encoding in the main window.
 
 **I can see the text in a hex editor, but dnGrep doesn't find it.**
 - The text may be shorter than the minimum length. Lower **Minimum string length**.
